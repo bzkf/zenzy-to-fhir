@@ -5,17 +5,22 @@
 """Map drug/ingredient names to ATC and SNOMED CT codes by exact name match.
 
 Reads every CSV in data/ and takes the first column of each. Combinations
-separated by a literal "\\n" are split and each component is treated as a
+separated by a literal "\\n" or a "|" are split and each component is treated as a
 value of its own.
 
 Every raw name is then split on "+" (combinations) and normalized with the
 explicit NORMALIZATION_RULES, which only ever remove text from the end of a
-name: trailing "*", "^" and "!" markers, and a strength ("20%", "(40mg/ml)"),
-route ("subcutan", "s.c.", "i.v.", ...) or study label ("/Placebo",
-"/GEPAR 6", "-Studie"). Strength, route and study label are kept in their own
-columns. Names with a study label are flagged for review, as study medication
-(and, for "Placebo" labels, possibly not the substance at all). The raw ->
-normalized names are written to output/normalized-names.csv, and
+name (apart from a "gesperrt_" prefix): trailing "*", "^", "!" and "-"
+markers, a strength ("20%", "(40mg/ml)", "Rituximab 1400"), text in
+parentheses ("(Avastin®)"), route ("subcutan", "s.c.", "p.o.", ...), dosage
+form ("Fertigpen"), supply or billing note ("IMPORT", "CU", "(ZE)", "(NUB)",
+"amb."), study number ("Z223", "StudZ125", "#Z352", "S248") or study label
+("/Placebo", "/GEPAR 6", "-Studie", "#Studie", "-Placebo", "St. CLL-17",
+"(BI 1315.2 Studie)"). Strength, route, dosage form, note and study label are
+kept in their own columns. Names with a study label are flagged for review, as
+study medication (and, for "Placebo" labels, possibly not the substance at
+all). The raw ->
+normalized names are written to output/<yyyy-mm-dd>-normalized-names.csv, and
 only the normalized names go through the lookups below. Apart from that, matching only
 trims surrounding whitespace and compares case-insensitively. No fuzzy
 matching, no stemming.
@@ -44,9 +49,12 @@ in Germany only, intravenous products preferred). If the brand has exactly one
 substance, ATC and SNOMED CT are looked up for that substance instead; the
 EMA's ATC code is used as a fallback if it still exists in the WIdO index.
 Brands with several substances (combinations, different salts) are flagged.
+The routes of a brand ("Oral Use", "Intravenous Use", ...) are taken from the
+Article 57 data (products authorised in Germany or centrally for the EU) into
+the column "ema_route", for every value that is a product name there.
 
 All input CSVs are combined into a single output file
-(output/atc-snomed-mapping.csv) with one row per distinct
+(output/<yyyy-mm-dd>-atc-snomed-mapping.csv) with one row per distinct
 normalized value. Values occurring in several inputs are written once; the
 "raw_values" column lists the raw names it was normalized from and the
 "sources" column the input files (both "|"-separated). The hand-maintained
@@ -73,6 +81,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 import openpyxl
@@ -91,8 +100,8 @@ MAPPING_FILE_NAME = "atc-snomed-mapping.csv"
 # hand-maintained codes that take precedence over the automatic ones (by normalized name)
 OVERRIDES_FILE = HERE / "overrides.csv"
 
-# combinations are stored with the literal text "\\n" between the components
-COMPONENT_SEPARATOR = "\\\\n"
+# combinations are stored with the literal text "\\n" or a "|" between the components
+COMPONENT_SEPARATOR = re.compile(r"\\\\n|\|")
 
 # combinations written as "A + B" are split into one name per substance
 COMBINATION_SPLIT = ("split combination on '+'", re.compile(r"\s*\+\s*"))
@@ -111,19 +120,53 @@ class NormalizationRule:
     field: str = ""
 
 
-ROUTE_WORDS = r"subcutan|s\.c\.|i\.v\.|intravitreal|intraventr\."
-# applied in order, repeatedly, until no rule changes the name any more
+ROUTE_WORDS = (
+    r"subcutan|s\.c\.|sc|i\.v\.|iv|intrav\.|intravitreal|intr\.\s*vit\.|i\.\s*vitr\.|i\.vi\."
+    r"|intraventr\.|i\.th\.|i\.m\.|p\.o\.?|inhal\.|subkonj\."
+)
+DOSAGE_FORM_WORDS = r"Oralsusp\.?|Fertigpen"
+# import, compassionate use, named patient programme, ophthalmic surgery (Augen-OP),
+# children's hospital (Kinderklinik)
+SUPPLY_NOTE_WORDS = r"IMPORT|Import|CU|Compassionate Use|Comp\.|NPP|OP|AugenOP|KiKli"
+# applied in order, repeatedly, until no rule changes the name any more; all
+# rules but the prefix rule remove text from the end of a name
 NORMALIZATION_RULES = [
     NormalizationRule("remove trailing * and ^", re.compile(r"[*^]+$")),
-    NormalizationRule("remove trailing !", re.compile(r"\s*!+$")),
+    NormalizationRule("remove trailing ! and -", re.compile(r"\s*[!-]+$")),
+    NormalizationRule("move 'gesperrt_' prefix", re.compile(r"^(?P<note>gesperrt)_"), "note"),
+    # billing: Zusatzentgelt ("ZE", "(ZE)", "[ZE]", "statZE"), NUB, ambulant ("amb.")
+    NormalizationRule(
+        "move billing note",
+        re.compile(r"\s*(?P<note>(?:stat)?[(\[]?(?:ZE|NUB)[)\]]?|\bamb\.?)$"),
+        "note",
+    ),
     # before the study rule, so the "/" in "mg/ml" is not taken as a study label
     NormalizationRule(
         "move strength",
         re.compile(
-            r"\s*\(?\s*(?P<strength>\d+(?:[.,]\d+)?\s*(?:%|mg/ml|mg))\s*\)?$",
+            r"\s*\(?\s*(?P<strength>\d+(?:[.,]\d+)?\s*(?:%|mg/ml|mg|g))\s*\)?$",
             re.IGNORECASE,
         ),
         "strength",
+    ),
+    # a bare number after a word is a dose ("Rituximab 1400", "Cytarabin 40"),
+    # but not after a code ("APG 101", "BI 754091")
+    NormalizationRule(
+        "move strength without unit",
+        re.compile(r"(?<=[a-z]{3})\s+(?P<strength>\d+)$"),
+        "strength",
+    ),
+    # before the parentheses rule: "BI 836858 (BI 1315.2 Studie)"
+    NormalizationRule(
+        "move study in parentheses",
+        re.compile(r"\s*\((?P<study>[^()]*\bStudie)\)$", re.IGNORECASE),
+        "study",
+    ),
+    # brand, indication or remark: "Bevacizumab (Avastin®)", "Alemtuzumab (MS)"
+    NormalizationRule(
+        "move text in parentheses",
+        re.compile(r"\s*\((?P<note>[^()]*)\)$"),
+        "note",
     ),
     NormalizationRule(
         "move route",
@@ -131,8 +174,32 @@ NORMALIZATION_RULES = [
         "route",
     ),
     NormalizationRule(
-        "move 'Studie' suffix",
-        re.compile(r"[-\s]+(?P<study>studie\b.*)$", re.IGNORECASE),
+        "move dosage form",
+        re.compile(rf"\s+(?P<form>{DOSAGE_FORM_WORDS})$", re.IGNORECASE),
+        "form",
+    ),
+    # case-sensitive: "CU" and "OP" are abbreviations, not words
+    NormalizationRule(
+        "move supply note",
+        re.compile(rf"\s+(?P<note>{SUPPLY_NOTE_WORDS})$"),
+        "note",
+    ),
+    # in-house study numbers: "Nivolumab Z223", "Bevacizumab StudZ125",
+    # "Bleomycin Stud Z185", "Carboplatin #Z352", "Mirikizumab G142", "Busulfan S248"
+    NormalizationRule(
+        "move study number",
+        re.compile(r"\s+(?P<study>#?(?:Stud\s*)?(?:[ZG]\d{2,}|S\d+)[A-Z]?)$"),
+        "study",
+    ),
+    # "Nivolumab St.CA209-451", "Obinutuzumab St. CLL-17", "Rituximab OPTIMAL-St."
+    NormalizationRule(
+        "move 'St.' study label",
+        re.compile(r"\s+(?P<study>St\.\s*\S.*|\S+-St\.)$"),
+        "study",
+    ),
+    NormalizationRule(
+        "move 'Studie' or 'Placebo' suffix",
+        re.compile(r"[-\s]+#?(?P<study>studie\b.*|placebo)$", re.IGNORECASE),
         "study",
     ),
     NormalizationRule(
@@ -172,6 +239,10 @@ SOURCE_EMA_ARTICLE57 = "EMA Article 57"
 SOURCE_WIDO = "WIdO"
 SOURCE_OVERRIDES = "overrides.csv"
 ARTICLE57_COUNTRY = "Germany"
+# centrally authorised medicines are listed once for the whole EU
+ARTICLE57_EU = "European Union"
+# separates several routes of one product: "Intravenous Use, Subcutaneous Use"
+ARTICLE57_ROUTE_SEPARATOR = ", "
 ARTICLE57_IV_ROUTE = "Intravenous Use"
 # the EMA medicines table separates the substances of combinations with ";"
 COMBINATION_SEPARATOR = ";"
@@ -220,7 +291,7 @@ def normalize(value: str) -> str:
 
 
 def split_components(value: str) -> list[str]:
-    return [c.strip() for c in value.split(COMPONENT_SEPARATOR) if c.strip()]
+    return [c.strip() for c in COMPONENT_SEPARATOR.split(value) if c.strip()]
 
 
 @dataclass
@@ -254,14 +325,14 @@ def clean_name(raw: str) -> list[CleanName]:
             for rule in NORMALIZATION_RULES:
                 match = rule.pattern.search(name)
                 # never remove the whole name
-                if not match or match.start() == 0:
+                if not match or (match.start() == 0 and match.end() == len(name)):
                     continue
                 if rule.field and match.group(rule.field):
                     text = match.group(rule.field).strip()
                     old = extracted.get(rule.field)
                     # rules work from the end, so earlier text comes later
                     extracted[rule.field] = f"{text} {old}" if old else text
-                name = name[: match.start()].strip()
+                name = (name[: match.start()] + name[match.end() :]).strip()
                 if rule.description not in applied:
                     applied.append(rule.description)
                 changed = True
@@ -483,20 +554,36 @@ def load_ema_medicines(path: Path) -> dict[str, list[BrandEntry]]:
     return brands
 
 
-def load_ema_article57(path: Path) -> dict[str, list[BrandEntry]]:
-    """Medicines authorised in ARTICLE57_COUNTRY: brand -> substance and route."""
+def load_ema_article57(
+    path: Path,
+) -> tuple[dict[str, list[BrandEntry]], dict[str, list[str]]]:
+    """Read the Article 57 product data.
+
+    Returns the medicines authorised in ARTICLE57_COUNTRY (brand -> substance
+    and route) for the brand lookup, and the routes of every product name
+    authorised in ARTICLE57_COUNTRY or centrally for the EU (brand -> routes).
+    """
     brands: dict[str, list[BrandEntry]] = defaultdict(list)
+    routes: dict[str, list[str]] = defaultdict(list)
     for row in load_sheet(path, "Product name"):
-        if column(row, "Product authorisation country") != ARTICLE57_COUNTRY:
+        country = column(row, "Product authorisation country")
+        if country not in (ARTICLE57_COUNTRY, ARTICLE57_EU):
             continue
         name = column(row, "Product name")
         route = column(row, "Route of administration")
+        if not name:
+            continue
+        for r in route.split(ARTICLE57_ROUTE_SEPARATOR):
+            if r.strip() and r.strip() not in routes[normalize(name)]:
+                routes[normalize(name)].append(r.strip())
+        if country != ARTICLE57_COUNTRY:
+            continue
         # "|" separates different pharmaceutical products of the same medicine
         for substance in column(row, "Active substance").split("|"):
-            if name and substance.strip():
+            if substance.strip():
                 entry = BrandEntry(substance.strip(), route=route)
                 brands[normalize(name)].append(entry)
-    return brands
+    return brands, routes
 
 
 def resolve_brand(
@@ -555,8 +642,10 @@ def main() -> None:
     snomed, snomed_version = None, ""
     # an ATC-only run gets its own file, so it doesn't overwrite a full run
     output_dir = ATC_ONLY_OUTPUT_DIR if args.skip_snomed else OUTPUT_DIR
-    names_file = output_dir / NAMES_FILE_NAME
-    output_file = output_dir / MAPPING_FILE_NAME
+    # prefixed with the run date, so earlier runs are kept for comparison
+    today = date.today().isoformat()
+    names_file = output_dir / f"{today}-{NAMES_FILE_NAME}"
+    output_file = output_dir / f"{today}-{MAPPING_FILE_NAME}"
     if not args.skip_snomed:
         snomed = SnomedClient(args.snowstorm_url)
         try:
@@ -570,9 +659,10 @@ def main() -> None:
 
     index = load_atc_index(ATC_FILE)
     atc_by_code = {e.code: e for entries in index.values() for e in entries}
+    article57_brands, article57_routes = load_ema_article57(EMA_ARTICLE57_FILE)
     brand_sources = [
         (SOURCE_EMA_MEDICINES, load_ema_medicines(EMA_MEDICINES_FILE)),
-        (SOURCE_EMA_ARTICLE57, load_ema_article57(EMA_ARTICLE57_FILE)),
+        (SOURCE_EMA_ARTICLE57, article57_brands),
     ]
 
     def lookup_snomed(term: str) -> Result | None:
@@ -610,30 +700,37 @@ def main() -> None:
                 "study_label",
                 "route",
                 "strength",
+                "form",
+                "note",
                 "needs_review",
                 "review_reason",
                 "sources",
             ]
         )
-        for raw, files in raw_sources.items():
-            for name in cleaned[raw]:
-                writer.writerow(
-                    [
-                        raw,
-                        name.value,
-                        "|".join(name.applied),
-                        name.extracted.get("study", ""),
-                        name.extracted.get("route", ""),
-                        name.extracted.get("strength", ""),
-                        "true" if name.review_reason else "false",
-                        name.review_reason,
-                        "|".join(files),
-                    ]
-                )
-                names_stats[name.review_reason or ("changed" if name.applied else "unchanged")] += 1
-                if raw not in raw_values[name.value]:
-                    raw_values[name.value].append(raw)
-                sources[name.value].extend(f for f in files if f not in sources[name.value])
+        rows = [(raw, name, files) for raw, files in raw_sources.items() for name in cleaned[raw]]
+        # sorted by normalized name, so the raw names of a name are next to each other
+        for raw, name, files in sorted(
+            rows, key=lambda r: (r[1].value.casefold(), r[1].value, r[0].casefold(), r[0])
+        ):
+            writer.writerow(
+                [
+                    raw,
+                    name.value,
+                    "|".join(name.applied),
+                    name.extracted.get("study", ""),
+                    name.extracted.get("route", ""),
+                    name.extracted.get("strength", ""),
+                    name.extracted.get("form", ""),
+                    name.extracted.get("note", ""),
+                    "true" if name.review_reason else "false",
+                    name.review_reason,
+                    "|".join(files),
+                ]
+            )
+            names_stats[name.review_reason or ("changed" if name.applied else "unchanged")] += 1
+            if raw not in raw_values[name.value]:
+                raw_values[name.value].append(raw)
+            sources[name.value].extend(f for f in files if f not in sources[name.value])
     print(f"{len(raw_sources)} raw names -> {len(sources)} normalized names -> {names_file}")
     print_stats("normalized names", names_stats)
 
@@ -655,6 +752,7 @@ def main() -> None:
                 "substance",
                 "substance_source",
                 "substance_candidates",
+                "ema_route",
                 "atc_code",
                 "atc_meaning",
                 "atc_ddd_info",
@@ -746,6 +844,7 @@ def main() -> None:
                     substance,
                     substance_source,
                     substance_candidates,
+                    "|".join(sorted(article57_routes.get(normalize(value), []))),
                     out["atc_code"],
                     out["atc_meaning"],
                     out["atc_ddd_info"],

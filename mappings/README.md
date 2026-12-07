@@ -25,8 +25,9 @@ Add .csv files to the ./data/ folder to get them mapped to ATC codes.
    `--skip-snomed` maps ATC only (no terminology server needed) and writes
    its files to `output/atc-only/` instead, so it doesn't overwrite a full run.
 
-Two files are written to `output/` (not committed); the Java mapper can read
-them as they are (see [Using the mapping in the Java mapper](#using-the-mapping-in-the-java-mapper)):
+Two files are written to `output/` (not committed), prefixed with the date of
+the run (`yyyy-mm-dd-`, e.g. `2026-11-19-atc-snomed-mapping.csv`), so earlier
+runs are kept; the Java mapper can read them as they are (see [Using the mapping in the Java mapper](#using-the-mapping-in-the-java-mapper)):
 
 - `normalized-names.csv`: every raw input name, the normalized
   name(s) it was cleaned to and the rules applied, e.g. `Avastin*` → `Avastin`,
@@ -42,7 +43,9 @@ them as they are (see [Using the mapping in the Java mapper](#using-the-mapping-
   [map_to_atc.py](map_to_atc.py).
 - `atc-snomed-mapping.csv`: the ATC and SNOMED CT mapping of the
   normalized names, with the raw names in `raw_values` and the SNOMED CT
-  version the codes were looked up in (`snomed_version`).
+  version the codes were looked up in (`snomed_version`). For brand names,
+  `ema_route` lists the routes of administration from the EMA Article 57 data
+  (e.g. `Oral Use` for `Venclyxto`).
 
 How codes are
 selected and when a value is flagged for review is described at the top of
@@ -59,8 +62,8 @@ passed in as files via the configuration, as they are:
 zenzy-to-fhir:
   mappings:
     wirkstoff:
-      normalized-names-path: /path/to/normalized-names.csv
-      atc-snomed-mapping-path: /path/to/atc-snomed-mapping.csv
+      normalized-names-path: /path/to/2026-11-19-normalized-names.csv
+      atc-snomed-mapping-path: /path/to/2026-11-19-atc-snomed-mapping.csv
 ```
 
 (or `ZENZYTOFHIR_MAPPINGS_WIRKSTOFF_NORMALIZEDNAMESPATH` and
