@@ -26,6 +26,16 @@ java {
     withSourcesJar()
 }
 
+// the provenance Device reports the library's version from the manifest
+tasks.named('jar') {
+    manifest {
+        attributes(
+            'Implementation-Title': 'zenzy-to-fhir',
+            'Implementation-Version': project.version
+        )
+    }
+}
+
 repositories {
     mavenCentral()
 }
