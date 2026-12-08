@@ -37,7 +37,7 @@ public class HergestellteMedicationMapper {
     var identifier =
         new Identifier()
             .setSystem(fhirProps.getSystems().identifiers().therapieMedicationId())
-            .setValue(therapie.nr().toString());
+            .setValue(therapie.herstellungsId());
     medication.addIdentifier(identifier);
     medication.setId(IdUtils.fromIdentifier(identifier));
     medication.setStatus(MedicationStatus.ACTIVE);

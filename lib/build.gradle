@@ -36,6 +36,7 @@ dependencies {
     implementation 'com.github.slugify:slugify:3.0.7'
     implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-csv'
     implementation 'io.github.diz-uker:to-fhir-starter:0.2.23'
+    implementation 'org.dhatim:fastexcel-reader:0.20.3'
 
     api 'ca.uhn.hapi.fhir:hapi-fhir-structures-r4:8.12.1'
 
@@ -44,6 +45,7 @@ dependencies {
     testImplementation 'org.assertj:assertj-core:3.27.7'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'com.approvaltests:approvaltests:30.1.0'
+    testImplementation 'org.dhatim:fastexcel:0.20.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

@@ -1,0 +1,152 @@
+{
+  "resourceType": "Bundle",
+  "id": "6b8748bbeb8238ea15c21df556e3726a32e8ec1cd2ca609e1bb1afe0ce8156ee",
+  "type": "transaction",
+  "entry": [ {
+    "fullUrl": "MedicationRequest/6b8748bbeb8238ea15c21df556e3726a32e8ec1cd2ca609e1bb1afe0ce8156ee",
+    "resource": {
+      "resourceType": "MedicationRequest",
+      "id": "6b8748bbeb8238ea15c21df556e3726a32e8ec1cd2ca609e1bb1afe0ce8156ee",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
+        "value": "900000424"
+      } ],
+      "status": "active",
+      "intent": "order",
+      "reportedBoolean": false,
+      "medicationReference": {
+        "reference": "Medication/d6e552c6f1ee7b668c98be600a07872e065b5330db0f1d6ebe21939383ef5174",
+        "display": "Azacitidin in unverdünnt"
+      },
+      "subject": {
+        "reference": "Patient/9000004"
+      },
+      "dosageInstruction": [ {
+        "text": "subkutan, Teildosis",
+        "timing": {
+          "event": [ "2019-05-11T00:00:00+02:00" ]
+        },
+        "route": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "34206005",
+            "display": "Subcutaneous route"
+          } ]
+        },
+        "method": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "300036000",
+            "display": "Subcutaneous infusion (procedure)"
+          } ]
+        },
+        "doseAndRate": [ {
+          "doseQuantity": {
+            "value": 1,
+            "unit": "1",
+            "system": "http://unitsofmeasure.org",
+            "code": "{Stueck}"
+          }
+        } ]
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "MedicationRequest/6b8748bbeb8238ea15c21df556e3726a32e8ec1cd2ca609e1bb1afe0ce8156ee"
+    }
+  }, {
+    "fullUrl": "Medication/d6e552c6f1ee7b668c98be600a07872e065b5330db0f1d6ebe21939383ef5174",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "d6e552c6f1ee7b668c98be600a07872e065b5330db0f1d6ebe21939383ef5174",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
+        "value": "900000424"
+      } ],
+      "status": "active",
+      "ingredient": [ {
+        "itemReference": {
+          "reference": "Medication/82d674941091d1de3077ba27860bed2a3c4f4fbdd850ada7709226460249e103",
+          "display": "Azacitidin"
+        },
+        "isActive": true,
+        "strength": {
+          "numerator": {
+            "value": 121.5,
+            "unit": "{Stueck}",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "{Stueck}",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          }
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/d6e552c6f1ee7b668c98be600a07872e065b5330db0f1d6ebe21939383ef5174"
+    }
+  }, {
+    "fullUrl": "Medication/82d674941091d1de3077ba27860bed2a3c4f4fbdd850ada7709226460249e103",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "82d674941091d1de3077ba27860bed2a3c4f4fbdd850ada7709226460249e103",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-wirkstoff-medication-id",
+        "value": "azacitidin"
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+          "code": "unknown",
+          "display": "Unknown"
+        } ],
+        "text": "Azacitidin"
+      },
+      "status": "active",
+      "amount": {
+        "numerator": {
+          "value": 1,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "{Stueck}",
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        }
+      },
+      "ingredient": [ {
+        "itemCodeableConcept": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+            "code": "unknown",
+            "display": "Unknown"
+          } ],
+          "text": "Azacitidin"
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/82d674941091d1de3077ba27860bed2a3c4f4fbdd850ada7709226460249e103"
+    }
+  } ]
+}

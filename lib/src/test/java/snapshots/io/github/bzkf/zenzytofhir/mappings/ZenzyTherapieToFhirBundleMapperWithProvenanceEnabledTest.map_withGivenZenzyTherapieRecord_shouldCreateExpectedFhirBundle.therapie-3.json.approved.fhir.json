@@ -1,24 +1,24 @@
 {
   "resourceType": "Bundle",
-  "id": "0325291ceadd38a92099207c91f88d712c776e932f256645fadecc65fb296289",
+  "id": "e5839a5ba666b9bb306f85d7b6f8834d1d29bc52c86e29672e17fcf8033924ea",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "MedicationRequest/0325291ceadd38a92099207c91f88d712c776e932f256645fadecc65fb296289",
+    "fullUrl": "MedicationRequest/e5839a5ba666b9bb306f85d7b6f8834d1d29bc52c86e29672e17fcf8033924ea",
     "resource": {
       "resourceType": "MedicationRequest",
-      "id": "0325291ceadd38a92099207c91f88d712c776e932f256645fadecc65fb296289",
+      "id": "e5839a5ba666b9bb306f85d7b6f8834d1d29bc52c86e29672e17fcf8033924ea",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
-        "value": "3"
+        "value": "33333333"
       } ],
       "status": "active",
       "intent": "order",
       "reportedBoolean": false,
       "medicationReference": {
-        "reference": "Medication/ffacc881339c998e84cc9d024b9425356565d1a51d82ff2ad4122c4f574ae106",
+        "reference": "Medication/4878c3efdaba764b07c827144e843b15054a3a2774c0bfcdf6fde625e70b0072",
         "display": "Azacitidine in unverdünnt"
       },
       "subject": {
@@ -57,19 +57,19 @@
     },
     "request": {
       "method": "PUT",
-      "url": "MedicationRequest/0325291ceadd38a92099207c91f88d712c776e932f256645fadecc65fb296289"
+      "url": "MedicationRequest/e5839a5ba666b9bb306f85d7b6f8834d1d29bc52c86e29672e17fcf8033924ea"
     }
   }, {
-    "fullUrl": "Medication/ffacc881339c998e84cc9d024b9425356565d1a51d82ff2ad4122c4f574ae106",
+    "fullUrl": "Medication/4878c3efdaba764b07c827144e843b15054a3a2774c0bfcdf6fde625e70b0072",
     "resource": {
       "resourceType": "Medication",
-      "id": "ffacc881339c998e84cc9d024b9425356565d1a51d82ff2ad4122c4f574ae106",
+      "id": "4878c3efdaba764b07c827144e843b15054a3a2774c0bfcdf6fde625e70b0072",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
-        "value": "3"
+        "value": "33333333"
       } ],
       "status": "active",
       "ingredient": [ {
@@ -96,7 +96,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Medication/ffacc881339c998e84cc9d024b9425356565d1a51d82ff2ad4122c4f574ae106"
+      "url": "Medication/4878c3efdaba764b07c827144e843b15054a3a2774c0bfcdf6fde625e70b0072"
     }
   }, {
     "fullUrl": "Medication/4a91fd6b47e761ece36d1b67c8080e25c206b097de765f4e11baf9dc30d7cab8",
@@ -185,14 +185,14 @@
       "url": "Device/8c02ffd7f40e67f01a56218d06b2e9649c90d909cc9db1403474d66c3dd27485"
     }
   }, {
-    "fullUrl": "Provenance/a3f116b5b27bfbe4d6356a33ebb48a5761b514886fb9459363b16fa5509fe1f9",
+    "fullUrl": "Provenance/e724ff48f7e5e0b35b5d5f9b15970bf3f022f6e2c1a14e6b364f88d9778dc07e",
     "resource": {
       "resourceType": "Provenance",
-      "id": "a3f116b5b27bfbe4d6356a33ebb48a5761b514886fb9459363b16fa5509fe1f9",
+      "id": "e724ff48f7e5e0b35b5d5f9b15970bf3f022f6e2c1a14e6b364f88d9778dc07e",
       "target": [ {
-        "reference": "MedicationRequest/0325291ceadd38a92099207c91f88d712c776e932f256645fadecc65fb296289"
+        "reference": "MedicationRequest/e5839a5ba666b9bb306f85d7b6f8834d1d29bc52c86e29672e17fcf8033924ea"
       }, {
-        "reference": "Medication/ffacc881339c998e84cc9d024b9425356565d1a51d82ff2ad4122c4f574ae106"
+        "reference": "Medication/4878c3efdaba764b07c827144e843b15054a3a2774c0bfcdf6fde625e70b0072"
       }, {
         "reference": "Medication/4a91fd6b47e761ece36d1b67c8080e25c206b097de765f4e11baf9dc30d7cab8"
       }, {
@@ -229,13 +229,13 @@
       "entity": [ {
         "role": "source",
         "what": {
-          "display": "Zenzy Therapie Nr 3"
+          "display": "Zenzy Herstellung 33333333"
         }
       } ]
     },
     "request": {
       "method": "PUT",
-      "url": "Provenance/a3f116b5b27bfbe4d6356a33ebb48a5761b514886fb9459363b16fa5509fe1f9"
+      "url": "Provenance/e724ff48f7e5e0b35b5d5f9b15970bf3f022f6e2c1a14e6b364f88d9778dc07e"
     }
   } ]
 }

@@ -4,6 +4,8 @@ import static net.logstash.logback.argument.StructuredArguments.kv;
 
 import io.github.bzkf.zenzytofhir.mappings.ZenzyTherapieToFhirBundleMapper;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Function;
 import org.hl7.fhir.r4.model.Bundle;
 import org.slf4j.Logger;
@@ -33,25 +35,29 @@ public class ZenzyToFhirProcessor {
         return null;
       }
 
-      var record = message.getPayload();
-
-      try (var _ = MDC.putCloseable("autoNr", record.autoNr().toString());
-          var _ = MDC.putCloseable("nr", record.nr().toString());
-          var _ = MDC.putCloseable("therapieNummer", record.therapieNummer().toString());
-          var _ = MDC.putCloseable("herstellungsId", record.herstellungsId()); ) {
-        LOG.debug("Processing single therapie message {}", kv("nr", record.nr()));
-        var mapped = mapper.map(record);
-        if (mapped.isPresent()) {
-          var messageKey = mapped.get().getId();
-
-          var messageBuilder =
-              MessageBuilder.withPayload(mapped.get()).setHeader(KafkaHeaders.KEY, messageKey);
-
-          return messageBuilder.build();
-        } else {
-          return null;
-        }
-      }
+      return process(message.getPayload()).orElse(null);
     };
+  }
+
+  /**
+   * Maps one therapie record to a FHIR bundle message keyed by the bundle's id. Empty if the record
+   * cannot be mapped.
+   */
+  public Optional<Message<Bundle>> process(ZenzyTherapie record) {
+    // records read from an .xlsx export have no AUTONR or THERAPIENUMMER
+    try (var _ = MDC.putCloseable("herstellungsId", record.herstellungsId());
+        var _ = MDC.putCloseable("autoNr", Objects.toString(record.autoNr(), null));
+        var _ =
+            MDC.putCloseable("therapieNummer", Objects.toString(record.therapieNummer(), null))) {
+      LOG.debug(
+          "Processing single therapie record {}", kv("herstellungsId", record.herstellungsId()));
+      return mapper
+          .map(record)
+          .map(
+              bundle ->
+                  MessageBuilder.withPayload(bundle)
+                      .setHeader(KafkaHeaders.KEY, bundle.getId())
+                      .build());
+    }
   }
 }
