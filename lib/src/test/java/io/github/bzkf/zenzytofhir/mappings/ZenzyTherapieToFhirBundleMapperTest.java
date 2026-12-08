@@ -44,7 +44,6 @@ class ZenzyTherapieToFhirBundleMapperTest {
     "therapie-3.json",
     "therapie-4.json",
     "therapie-5.json",
-    "therapie-6.json",
     "therapie-10.json",
     "therapie-11.json",
     "therapie-12.json",
@@ -70,6 +69,8 @@ class ZenzyTherapieToFhirBundleMapperTest {
 
   @ParameterizedTest
   @CsvSource({
+    // no Herstellungs-ID: ordered, but not yet prepared
+    "therapie-6.json",
     "therapie-9.json",
   })
   void map_withUnmappableZenzyTherapieRecord_shouldNotCreateBundle(String sourceFile)

@@ -1,24 +1,24 @@
 {
   "resourceType": "Bundle",
-  "id": "0268a9c0b3b16a771efa8a8991ee96b91f3aa3fa1542e93aa254b6b76a96ac27",
+  "id": "2618038c8d5c75469e1d04a76cdde6aaf906acec38608b371b4bd8b9702ae5d9",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "MedicationRequest/0268a9c0b3b16a771efa8a8991ee96b91f3aa3fa1542e93aa254b6b76a96ac27",
+    "fullUrl": "MedicationRequest/2618038c8d5c75469e1d04a76cdde6aaf906acec38608b371b4bd8b9702ae5d9",
     "resource": {
       "resourceType": "MedicationRequest",
-      "id": "0268a9c0b3b16a771efa8a8991ee96b91f3aa3fa1542e93aa254b6b76a96ac27",
+      "id": "2618038c8d5c75469e1d04a76cdde6aaf906acec38608b371b4bd8b9702ae5d9",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
-        "value": "5"
+        "value": "20090824095"
       } ],
       "status": "active",
       "intent": "order",
       "reportedBoolean": false,
       "medicationReference": {
-        "reference": "Medication/a8fc5094e76747fa187182033ea9771f3bcaa7948a7d101dd297a6cf063971f0",
+        "reference": "Medication/36d426f0be52567fbb7c65971a370be54f28cb0ab945492e879fef47870f30a7",
         "display": "Amphotericin lipos. in Glucose 5%"
       },
       "subject": {
@@ -57,19 +57,19 @@
     },
     "request": {
       "method": "PUT",
-      "url": "MedicationRequest/0268a9c0b3b16a771efa8a8991ee96b91f3aa3fa1542e93aa254b6b76a96ac27"
+      "url": "MedicationRequest/2618038c8d5c75469e1d04a76cdde6aaf906acec38608b371b4bd8b9702ae5d9"
     }
   }, {
-    "fullUrl": "Medication/a8fc5094e76747fa187182033ea9771f3bcaa7948a7d101dd297a6cf063971f0",
+    "fullUrl": "Medication/36d426f0be52567fbb7c65971a370be54f28cb0ab945492e879fef47870f30a7",
     "resource": {
       "resourceType": "Medication",
-      "id": "a8fc5094e76747fa187182033ea9771f3bcaa7948a7d101dd297a6cf063971f0",
+      "id": "36d426f0be52567fbb7c65971a370be54f28cb0ab945492e879fef47870f30a7",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
-        "value": "5"
+        "value": "20090824095"
       } ],
       "status": "active",
       "amount": {
@@ -130,7 +130,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Medication/a8fc5094e76747fa187182033ea9771f3bcaa7948a7d101dd297a6cf063971f0"
+      "url": "Medication/36d426f0be52567fbb7c65971a370be54f28cb0ab945492e879fef47870f30a7"
     }
   }, {
     "fullUrl": "Medication/77b1715eac0ecc83e9917809ea5aa41c0795ec81dc8ce57806248e8dd523d767",

@@ -1,24 +1,24 @@
 {
   "resourceType": "Bundle",
-  "id": "667c989137209b35b15792c614a61030c3522c497b4b8df86f85d09c2f03776b",
+  "id": "929d60059b126183ca0f7525ac23f4fe02ea32afb574570b4105bb5a166c7ec7",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "MedicationRequest/667c989137209b35b15792c614a61030c3522c497b4b8df86f85d09c2f03776b",
+    "fullUrl": "MedicationRequest/929d60059b126183ca0f7525ac23f4fe02ea32afb574570b4105bb5a166c7ec7",
     "resource": {
       "resourceType": "MedicationRequest",
-      "id": "667c989137209b35b15792c614a61030c3522c497b4b8df86f85d09c2f03776b",
+      "id": "929d60059b126183ca0f7525ac23f4fe02ea32afb574570b4105bb5a166c7ec7",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
-        "value": "12"
+        "value": "20240000000"
       } ],
       "status": "active",
       "intent": "order",
       "reportedBoolean": false,
       "medicationReference": {
-        "reference": "Medication/df8add0bfb681b8711b123b3e37c414be96b82cae5fa57151382fb20030aaf1c",
+        "reference": "Medication/3f3d342750e78b8fc12d2d24ce22e0d51e46da8e0a3a6ac5c014af2f0bc783a7",
         "display": "Methotrexat in NaCl 0.9%"
       },
       "subject": {
@@ -40,19 +40,19 @@
     },
     "request": {
       "method": "PUT",
-      "url": "MedicationRequest/667c989137209b35b15792c614a61030c3522c497b4b8df86f85d09c2f03776b"
+      "url": "MedicationRequest/929d60059b126183ca0f7525ac23f4fe02ea32afb574570b4105bb5a166c7ec7"
     }
   }, {
-    "fullUrl": "Medication/df8add0bfb681b8711b123b3e37c414be96b82cae5fa57151382fb20030aaf1c",
+    "fullUrl": "Medication/3f3d342750e78b8fc12d2d24ce22e0d51e46da8e0a3a6ac5c014af2f0bc783a7",
     "resource": {
       "resourceType": "Medication",
-      "id": "df8add0bfb681b8711b123b3e37c414be96b82cae5fa57151382fb20030aaf1c",
+      "id": "3f3d342750e78b8fc12d2d24ce22e0d51e46da8e0a3a6ac5c014af2f0bc783a7",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
-        "value": "12"
+        "value": "20240000000"
       } ],
       "status": "active",
       "amount": {
@@ -113,7 +113,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Medication/df8add0bfb681b8711b123b3e37c414be96b82cae5fa57151382fb20030aaf1c"
+      "url": "Medication/3f3d342750e78b8fc12d2d24ce22e0d51e46da8e0a3a6ac5c014af2f0bc783a7"
     }
   }, {
     "fullUrl": "Medication/5d29fcf0b6c100f8a9cce321c4947f73d6d6eff16fd221258b81c386bc8112d4",

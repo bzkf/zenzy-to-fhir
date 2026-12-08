@@ -1,36 +1,36 @@
 {
   "resourceType": "Bundle",
-  "id": "1a8d43419c1fe653dec23a69b63722d28cc6c7bec66a0c12ded7902696d8c1ba",
+  "id": "7d696b2d0808766246b87e89f4a57bead7ea1f750147b93b8af2c0a7c854fec2",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "MedicationRequest/1a8d43419c1fe653dec23a69b63722d28cc6c7bec66a0c12ded7902696d8c1ba",
+    "fullUrl": "MedicationRequest/7d696b2d0808766246b87e89f4a57bead7ea1f750147b93b8af2c0a7c854fec2",
     "resource": {
       "resourceType": "MedicationRequest",
-      "id": "1a8d43419c1fe653dec23a69b63722d28cc6c7bec66a0c12ded7902696d8c1ba",
+      "id": "7d696b2d0808766246b87e89f4a57bead7ea1f750147b93b8af2c0a7c854fec2",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
-        "value": "6"
+        "value": "900000783"
       } ],
       "status": "active",
       "intent": "order",
       "reportedBoolean": false,
       "medicationReference": {
-        "reference": "Medication/b6476abdd8364a89212893743b09260dc3960322386de094a0fbfb93ad9b9e74",
-        "display": "Carboplatin in Glucose 5%"
+        "reference": "Medication/28249cc69fa67d3f462602cff29859e34433f366c7f49c36c6c60cd88c30892a",
+        "display": "Paclitaxel in NaCl 0.9%"
       },
       "subject": {
-        "reference": "Patient/123"
+        "reference": "Patient/9000008"
       },
       "dosageInstruction": [ {
-        "text": "Kurzinfusion über 30 min",
+        "text": "Infusion über 1 Stunde",
         "timing": {
-          "event": [ "2025-03-11T14:00:00+01:00" ],
+          "event": [ "2019-03-19T00:00:00+01:00" ],
           "repeat": {
-            "duration": 30.0,
-            "durationUnit": "min"
+            "duration": 1.0,
+            "durationUnit": "h"
           }
         },
         "route": {
@@ -61,24 +61,24 @@
     },
     "request": {
       "method": "PUT",
-      "url": "MedicationRequest/1a8d43419c1fe653dec23a69b63722d28cc6c7bec66a0c12ded7902696d8c1ba"
+      "url": "MedicationRequest/7d696b2d0808766246b87e89f4a57bead7ea1f750147b93b8af2c0a7c854fec2"
     }
   }, {
-    "fullUrl": "Medication/b6476abdd8364a89212893743b09260dc3960322386de094a0fbfb93ad9b9e74",
+    "fullUrl": "Medication/28249cc69fa67d3f462602cff29859e34433f366c7f49c36c6c60cd88c30892a",
     "resource": {
       "resourceType": "Medication",
-      "id": "b6476abdd8364a89212893743b09260dc3960322386de094a0fbfb93ad9b9e74",
+      "id": "28249cc69fa67d3f462602cff29859e34433f366c7f49c36c6c60cd88c30892a",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
-        "value": "6"
+        "value": "900000783"
       } ],
       "status": "active",
       "amount": {
         "numerator": {
-          "value": 500.0,
+          "value": 250.0,
           "unit": "milliliter",
           "system": "http://unitsofmeasure.org",
           "code": "mL"
@@ -92,19 +92,19 @@
       },
       "ingredient": [ {
         "itemReference": {
-          "reference": "Medication/43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a",
-          "display": "Glucose 5%"
+          "reference": "Medication/410c64c9959c8ef6947befce25112f6d21e66f8f9a8a56fcea4e246f3a45ca40",
+          "display": "NaCl 0.9%"
         },
         "isActive": false,
         "strength": {
           "numerator": {
-            "value": 500.0,
+            "value": 250.0,
             "unit": "1",
             "system": "http://unitsofmeasure.org",
             "code": "{Stueck}"
           },
           "denominator": {
-            "value": 500.0,
+            "value": 250.0,
             "unit": "milliliter",
             "system": "http://unitsofmeasure.org",
             "code": "mL"
@@ -112,19 +112,19 @@
         }
       }, {
         "itemReference": {
-          "reference": "Medication/7876887cc3b4c2a8f5db9b6bcf131578f1ab217f0157f241b9aa36672fa56339",
-          "display": "Carboplatin"
+          "reference": "Medication/ce29fc9d0b6c581c84308bdb25674b9e3b443a5e51143bc38f12dc6f96bce32d",
+          "display": "Paclitaxel"
         },
         "isActive": true,
         "strength": {
           "numerator": {
-            "value": 540.0,
+            "value": 147.2,
             "unit": "{Stueck}",
             "system": "http://unitsofmeasure.org",
             "code": "1"
           },
           "denominator": {
-            "value": 500.0,
+            "value": 250.0,
             "unit": "milliliter",
             "system": "http://unitsofmeasure.org",
             "code": "mL"
@@ -134,28 +134,28 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Medication/b6476abdd8364a89212893743b09260dc3960322386de094a0fbfb93ad9b9e74"
+      "url": "Medication/28249cc69fa67d3f462602cff29859e34433f366c7f49c36c6c60cd88c30892a"
     }
   }, {
-    "fullUrl": "Medication/7876887cc3b4c2a8f5db9b6bcf131578f1ab217f0157f241b9aa36672fa56339",
+    "fullUrl": "Medication/ce29fc9d0b6c581c84308bdb25674b9e3b443a5e51143bc38f12dc6f96bce32d",
     "resource": {
       "resourceType": "Medication",
-      "id": "7876887cc3b4c2a8f5db9b6bcf131578f1ab217f0157f241b9aa36672fa56339",
+      "id": "ce29fc9d0b6c581c84308bdb25674b9e3b443a5e51143bc38f12dc6f96bce32d",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-wirkstoff-medication-id",
-        "value": "carboplatin"
+        "value": "paclitaxel"
       } ],
       "code": {
         "coding": [ {
           "system": "http://fhir.de/CodeSystem/bfarm/atc",
           "version": "2026",
-          "code": "L01XA02",
-          "display": "Carboplatin"
+          "code": "L01CD01",
+          "display": "Paclitaxel"
         } ],
-        "text": "Carboplatin"
+        "text": "Paclitaxel"
       },
       "status": "active",
       "amount": {
@@ -177,41 +177,41 @@
           "coding": [ {
             "system": "http://snomed.info/sct",
             "version": "http://snomed.info/sct/900000000000207008/version/20260301",
-            "code": "386905002",
-            "display": "Carboplatin (substance)"
+            "code": "387374002",
+            "display": " Paclitaxel (substance)"
           } ]
         }
       } ]
     },
     "request": {
       "method": "PUT",
-      "url": "Medication/7876887cc3b4c2a8f5db9b6bcf131578f1ab217f0157f241b9aa36672fa56339"
+      "url": "Medication/ce29fc9d0b6c581c84308bdb25674b9e3b443a5e51143bc38f12dc6f96bce32d"
     }
   }, {
-    "fullUrl": "Medication/43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a",
+    "fullUrl": "Medication/410c64c9959c8ef6947befce25112f6d21e66f8f9a8a56fcea4e246f3a45ca40",
     "resource": {
       "resourceType": "Medication",
-      "id": "43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a",
+      "id": "410c64c9959c8ef6947befce25112f6d21e66f8f9a8a56fcea4e246f3a45ca40",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-traegerloesung-medication-id",
-        "value": "glucose-5"
+        "value": "nacl-0-9"
       } ],
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
           "version": "http://snomed.info/sct/900000000000207008/version/20260301",
-          "code": "1268457003",
-          "display": "Product containing precisely glucose 50 milligram/1 milliliter conventional release solution for infusion and/or injection (clinical drug)"
+          "code": "1263924005",
+          "display": "Product containing precisely sodium chloride 9 milligram/1 milliliter conventional release solution for infusion and/or injection (clinical drug)"
         }, {
           "system": "http://fhir.de/CodeSystem/bfarm/atc",
           "version": "2026",
-          "code": "B05BA11",
-          "display": "Glucose"
+          "code": "V07AB02",
+          "display": "Physiologische Kochsalzlösung"
         } ],
-        "text": "Glucose 5%"
+        "text": "NaCl 0.9%"
       },
       "status": "active",
       "amount": {
@@ -240,7 +240,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Medication/43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a"
+      "url": "Medication/410c64c9959c8ef6947befce25112f6d21e66f8f9a8a56fcea4e246f3a45ca40"
     }
   } ]
 }

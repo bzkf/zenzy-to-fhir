@@ -47,6 +47,12 @@ public class ZenzyTherapieToFhirBundleMapper {
   public Optional<Bundle> map(ZenzyTherapie therapie) {
     LOG.debug("Mapping ZenzyTherapie record to FHIR");
 
+    if (!StringUtils.hasText(therapie.herstellungsId())) {
+      // e.g. a therapy that was ordered but not yet prepared
+      LOG.warn("Herstellungs-ID is unset. Unable to map.");
+      return Optional.empty();
+    }
+
     if (!StringUtils.hasText(therapie.wirkstoff())) {
       LOG.error("Wirkstoff is unset. Unable to map.");
       return Optional.empty();
@@ -98,7 +104,7 @@ public class ZenzyTherapieToFhirBundleMapper {
     if (config.mappings().provenance().enabled()) {
       var device = deviceMapper.map();
       var who = ReferenceUtils.createReferenceTo(device);
-      var what = new Reference().setDisplay("Zenzy Therapie Nr " + therapie.nr());
+      var what = new Reference().setDisplay("Zenzy Herstellung " + therapie.herstellungsId());
       builder = builder.addEntry(device).withProvenance(who, what);
     }
 

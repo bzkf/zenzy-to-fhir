@@ -1,0 +1,153 @@
+{
+  "resourceType": "Bundle",
+  "id": "adb2f2f77bff814444f46a8b08e9d7fe94a2ddebcbd117ab66c890d23e88e49b",
+  "type": "transaction",
+  "entry": [ {
+    "fullUrl": "MedicationRequest/adb2f2f77bff814444f46a8b08e9d7fe94a2ddebcbd117ab66c890d23e88e49b",
+    "resource": {
+      "resourceType": "MedicationRequest",
+      "id": "adb2f2f77bff814444f46a8b08e9d7fe94a2ddebcbd117ab66c890d23e88e49b",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
+        "value": "900000525"
+      } ],
+      "status": "active",
+      "intent": "order",
+      "reportedBoolean": false,
+      "medicationReference": {
+        "reference": "Medication/ec8834a57cc169f56a55653434b44d928dcf89b6ab3f43e89159a1fc14aeae9f",
+        "display": "Bortezomib in unverdünnt"
+      },
+      "subject": {
+        "reference": "Patient/9000006"
+      },
+      "dosageInstruction": [ {
+        "text": "subcutan!",
+        "timing": {
+          "event": [ "2019-04-01T00:00:00+02:00" ]
+        },
+        "route": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "34206005",
+            "display": "Subcutaneous route"
+          } ]
+        },
+        "method": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "300036000",
+            "display": "Subcutaneous infusion (procedure)"
+          } ]
+        },
+        "doseAndRate": [ {
+          "doseQuantity": {
+            "value": 1,
+            "unit": "1",
+            "system": "http://unitsofmeasure.org",
+            "code": "{Stueck}"
+          }
+        } ]
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "MedicationRequest/adb2f2f77bff814444f46a8b08e9d7fe94a2ddebcbd117ab66c890d23e88e49b"
+    }
+  }, {
+    "fullUrl": "Medication/ec8834a57cc169f56a55653434b44d928dcf89b6ab3f43e89159a1fc14aeae9f",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "ec8834a57cc169f56a55653434b44d928dcf89b6ab3f43e89159a1fc14aeae9f",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
+        "value": "900000525"
+      } ],
+      "status": "active",
+      "ingredient": [ {
+        "itemReference": {
+          "reference": "Medication/df7c66a899576afdfd57c61eb56f85fd0b7a995cc9fe256120bd7a0c521e3d14",
+          "display": "Bortezomib"
+        },
+        "isActive": true,
+        "strength": {
+          "numerator": {
+            "value": 2.41,
+            "unit": "{Stueck}",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "{Stueck}",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          }
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/ec8834a57cc169f56a55653434b44d928dcf89b6ab3f43e89159a1fc14aeae9f"
+    }
+  }, {
+    "fullUrl": "Medication/df7c66a899576afdfd57c61eb56f85fd0b7a995cc9fe256120bd7a0c521e3d14",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "df7c66a899576afdfd57c61eb56f85fd0b7a995cc9fe256120bd7a0c521e3d14",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-wirkstoff-medication-id",
+        "value": "bortezomib"
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "version": "2026",
+          "code": "L01XG01",
+          "display": "Bortezomib"
+        } ],
+        "text": "Bortezomib"
+      },
+      "status": "active",
+      "amount": {
+        "numerator": {
+          "value": 1,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "{Stueck}",
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        }
+      },
+      "ingredient": [ {
+        "itemCodeableConcept": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "407097007",
+            "display": "Bortezomib (substance)"
+          } ]
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/df7c66a899576afdfd57c61eb56f85fd0b7a995cc9fe256120bd7a0c521e3d14"
+    }
+  } ]
+}

@@ -1,0 +1,153 @@
+{
+  "resourceType": "Bundle",
+  "id": "79aa4018cf94529199069b1dfbff06d0d322d5b08dd2f372a836a51d774ba184",
+  "type": "transaction",
+  "entry": [ {
+    "fullUrl": "MedicationRequest/79aa4018cf94529199069b1dfbff06d0d322d5b08dd2f372a836a51d774ba184",
+    "resource": {
+      "resourceType": "MedicationRequest",
+      "id": "79aa4018cf94529199069b1dfbff06d0d322d5b08dd2f372a836a51d774ba184",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
+        "value": "900000096"
+      } ],
+      "status": "cancelled",
+      "intent": "order",
+      "reportedBoolean": false,
+      "medicationReference": {
+        "reference": "Medication/1ffecc3b49fef8ba529bf2ff1964306bcd70bd94b73e1eb22250003be09b31f8",
+        "display": "Fluorouracil"
+      },
+      "subject": {
+        "reference": "Patient/9000001"
+      },
+      "dosageInstruction": [ {
+        "text": "Bolus i.v.",
+        "timing": {
+          "event": [ "2019-04-14T00:00:00+02:00" ]
+        },
+        "route": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "47625008",
+            "display": "Intravenous route"
+          } ]
+        },
+        "method": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "431393006",
+            "display": "Administration of intravenous fluid bolus (procedure)"
+          } ]
+        },
+        "doseAndRate": [ {
+          "doseQuantity": {
+            "value": 1,
+            "unit": "1",
+            "system": "http://unitsofmeasure.org",
+            "code": "{Stueck}"
+          }
+        } ]
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "MedicationRequest/79aa4018cf94529199069b1dfbff06d0d322d5b08dd2f372a836a51d774ba184"
+    }
+  }, {
+    "fullUrl": "Medication/1ffecc3b49fef8ba529bf2ff1964306bcd70bd94b73e1eb22250003be09b31f8",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "1ffecc3b49fef8ba529bf2ff1964306bcd70bd94b73e1eb22250003be09b31f8",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
+        "value": "900000096"
+      } ],
+      "status": "active",
+      "ingredient": [ {
+        "itemReference": {
+          "reference": "Medication/0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed",
+          "display": "Fluorouracil"
+        },
+        "isActive": true,
+        "strength": {
+          "numerator": {
+            "value": 776.0,
+            "unit": "{Stueck}",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "{Stueck}",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          }
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/1ffecc3b49fef8ba529bf2ff1964306bcd70bd94b73e1eb22250003be09b31f8"
+    }
+  }, {
+    "fullUrl": "Medication/0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-wirkstoff-medication-id",
+        "value": "fluorouracil"
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "version": "2026",
+          "code": "L01BC02",
+          "display": "Fluorouracil"
+        } ],
+        "text": "Fluorouracil"
+      },
+      "status": "active",
+      "amount": {
+        "numerator": {
+          "value": 1,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "{Stueck}",
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        }
+      },
+      "ingredient": [ {
+        "itemCodeableConcept": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "387172005",
+            "display": "Fluorouracil (substance)"
+          } ]
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed"
+    }
+  } ]
+}

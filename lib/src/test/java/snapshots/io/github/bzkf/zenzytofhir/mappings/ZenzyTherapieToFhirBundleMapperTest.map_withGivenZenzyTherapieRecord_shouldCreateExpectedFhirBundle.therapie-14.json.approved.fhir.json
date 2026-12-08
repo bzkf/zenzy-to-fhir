@@ -1,24 +1,24 @@
 {
   "resourceType": "Bundle",
-  "id": "8ce8958fc6b03f56b28f0acdaf6ce835088030ec8d68e96698b14bf8485f4bca",
+  "id": "211518c057e06de26bf7c96143b2fd5dff632c7395cebe9ae6e126aac49e5ee3",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "MedicationRequest/8ce8958fc6b03f56b28f0acdaf6ce835088030ec8d68e96698b14bf8485f4bca",
+    "fullUrl": "MedicationRequest/211518c057e06de26bf7c96143b2fd5dff632c7395cebe9ae6e126aac49e5ee3",
     "resource": {
       "resourceType": "MedicationRequest",
-      "id": "8ce8958fc6b03f56b28f0acdaf6ce835088030ec8d68e96698b14bf8485f4bca",
+      "id": "211518c057e06de26bf7c96143b2fd5dff632c7395cebe9ae6e126aac49e5ee3",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
-        "value": "1"
+        "value": "123456794"
       } ],
       "status": "active",
       "intent": "order",
       "reportedBoolean": false,
       "medicationReference": {
-        "reference": "Medication/a68889464122675222d3d6a24c13d219c8fb3cc91c930a0f219ba6d69824d29b",
+        "reference": "Medication/f0f971f77b8224c01596c3a3989d87850518514ae54c7c9b3e3491d47cdbfb39",
         "display": "Testwirkstoff unbekannt, Testwirkstoff ohne ATC, Testwirkstoff ohne SNOMED in Glucose 5%"
       },
       "subject": {
@@ -61,19 +61,19 @@
     },
     "request": {
       "method": "PUT",
-      "url": "MedicationRequest/8ce8958fc6b03f56b28f0acdaf6ce835088030ec8d68e96698b14bf8485f4bca"
+      "url": "MedicationRequest/211518c057e06de26bf7c96143b2fd5dff632c7395cebe9ae6e126aac49e5ee3"
     }
   }, {
-    "fullUrl": "Medication/a68889464122675222d3d6a24c13d219c8fb3cc91c930a0f219ba6d69824d29b",
+    "fullUrl": "Medication/f0f971f77b8224c01596c3a3989d87850518514ae54c7c9b3e3491d47cdbfb39",
     "resource": {
       "resourceType": "Medication",
-      "id": "a68889464122675222d3d6a24c13d219c8fb3cc91c930a0f219ba6d69824d29b",
+      "id": "f0f971f77b8224c01596c3a3989d87850518514ae54c7c9b3e3491d47cdbfb39",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
       },
       "identifier": [ {
         "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
-        "value": "1"
+        "value": "123456794"
       } ],
       "status": "active",
       "amount": {
@@ -174,7 +174,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Medication/a68889464122675222d3d6a24c13d219c8fb3cc91c930a0f219ba6d69824d29b"
+      "url": "Medication/f0f971f77b8224c01596c3a3989d87850518514ae54c7c9b3e3491d47cdbfb39"
     }
   }, {
     "fullUrl": "Medication/7d4f4ef18cbb69c9d3a7fe7ea8c1efebafc75db61a1cc3cbe7dc919477268305",

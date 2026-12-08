@@ -28,11 +28,18 @@ spring:
       bindings:
         sink-in-0:
           consumer:
+            # must be false while the xlsx import runs, as it exits when done
+            auto-startup: ${KAFKA_INPUT_ENABLED:true}
             concurrency: ${KAFKA_CONSUMER_CONCURRENCY:12}
             use-native-decoding: true
           destination: ${KAFKA_INPUT_TOPIC:zenzy.therapie}
           group: ${KAFKA_GROUP_ID:zenzy-to-fhir}
         sink-out-0:
+          destination: ${KAFKA_OUTPUT_TOPIC:zenzy.fhir}
+          producer:
+            use-native-encoding: true
+        # used by the xlsx import
+        xlsx-out:
           destination: ${KAFKA_OUTPUT_TOPIC:zenzy.fhir}
           producer:
             use-native-encoding: true
@@ -58,8 +65,20 @@ spring:
               configuration:
                 key.serializer: org.apache.kafka.common.serialization.StringSerializer
                 value.serializer: org.miracum.kafka.serializers.KafkaFhirSerializer
+          xlsx-out:
+            producer:
+              # wait for each send, so failures are counted before the import exits
+              sync: true
+              configuration:
+                key.serializer: org.apache.kafka.common.serialization.StringSerializer
+                value.serializer: org.miracum.kafka.serializers.KafkaFhirSerializer
   main:
     banner-mode: off
+
+zenzy-to-fhir:
+  xlsx-import:
+    enabled: ${XLSX_IMPORT_ENABLED:false}
+    input-directory: ${XLSX_IMPORT_INPUT_DIRECTORY:/opt/zenzy-to-fhir/import}
 
 management:
   endpoint:

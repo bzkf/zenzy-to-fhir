@@ -51,7 +51,7 @@ public class MedicationRequestMapper {
     var identifier =
         new Identifier()
             .setSystem(fhirProps.getSystems().identifiers().therapieMedicationRequestId())
-            .setValue(therapie.nr().toString());
+            .setValue(therapie.herstellungsId());
     medicationRequest.addIdentifier(identifier);
     medicationRequest.setId(IdUtils.fromIdentifier(identifier));
 
