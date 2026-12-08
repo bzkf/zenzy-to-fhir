@@ -5,12 +5,10 @@ import io.github.bzkf.zenzytofhir.models.WirkstoffDosis;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import io.github.dizuker.tofhir.IdUtils;
-import java.text.NumberFormat;
-import java.text.ParseException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Enumerations;
@@ -30,6 +28,10 @@ public class WirkstoffMedicationMapper {
 
   private static final String MULTI_ELEMENT_DELIMITER = "\\\\n";
 
+  /** A German decimal: "900", "15,00", or with correctly grouped thousands "1.500,00". */
+  private static final Pattern GERMAN_DECIMAL =
+      Pattern.compile("^(?:\\d{1,3}(?:\\.\\d{3})+|\\d+)(?:,\\d+)?$");
+
   private final FhirProperties fhirProps;
   private final ToCodingMapper toCodingMapper;
 
@@ -44,21 +46,17 @@ public class WirkstoffMedicationMapper {
     var wirkstoffe = therapie.wirkstoff().split(MULTI_ELEMENT_DELIMITER);
     var dosen = therapie.dosis().split(MULTI_ELEMENT_DELIMITER);
 
+    // unset in most Kafka records: their doses are mapped without a unit rather than a guessed one
     final var dosisEinheit =
         StringUtils.hasText(therapie.dosisEinheit())
             ? therapie.dosisEinheit().split(MULTI_ELEMENT_DELIMITER)
             : new String[wirkstoffe.length];
 
-    if (!StringUtils.hasText(therapie.dosisEinheit())) {
-      LOG.debug("Dosis einheit is not set, defaulting to 'mg'");
-      Arrays.fill(dosisEinheit, "mg");
-    }
-
     if (wirkstoffe.length != dosen.length) {
       throw new IllegalArgumentException("substance and dosis length mismatch");
     }
 
-    if (dosisEinheit != null && wirkstoffe.length != dosisEinheit.length) {
+    if (wirkstoffe.length != dosisEinheit.length) {
       throw new IllegalArgumentException("substance and dosis unit length mismatch");
     }
 
@@ -66,15 +64,9 @@ public class WirkstoffMedicationMapper {
         IntStream.range(0, wirkstoffe.length)
             .mapToObj(
                 i -> {
-                  try {
-                    var einheit = dosisEinheit != null ? dosisEinheit[i] : "mg";
-                    return new WirkstoffDosis(
-                        wirkstoffe[i],
-                        NumberFormat.getInstance(Locale.GERMAN).parse(dosen[i]),
-                        einheit);
-                  } catch (ParseException e) {
-                    throw new IllegalArgumentException("Failed to parse dosis", e);
-                  }
+                  var einheit =
+                      StringUtils.hasText(dosisEinheit[i]) ? dosisEinheit[i].trim() : null;
+                  return new WirkstoffDosis(wirkstoffe[i], parseGermanDecimal(dosen[i]), einheit);
                 })
             .toList();
 
@@ -139,29 +131,27 @@ public class WirkstoffMedicationMapper {
 
       medication.setCode(medicationCode);
 
-      // TODO: check if dosis einheit is actually mg/ucum
-      var amount = new Ratio();
-      amount
-          .getNumerator()
-          .setCode(wirkstoffDosis.dosisEinheit())
-          .setUnit(wirkstoffDosis.dosisEinheit())
-          .setSystem(fhirProps.fhir().systems().ucum())
-          .setValue(1);
-      amount
-          .getDenominator()
-          .setCode("1")
-          .setUnit("{Stueck}")
-          .setSystem(fhirProps.fhir().systems().ucum())
-          .setValue(1);
-
-      medication.setAmount(amount);
-
-      var numerator = new Quantity();
-      numerator
-          .setValue(wirkstoffDosis.dosis().doubleValue())
-          .setCode("1")
-          .setUnit("{Stueck}")
-          .setSystem(fhirProps.fhir().systems().ucum());
+      // the amount of the Wirkstoff in the prepared medication, e.g. 900 mg in 500 mL
+      var numerator = new Quantity().setValue(wirkstoffDosis.dosis().doubleValue());
+      if (wirkstoffDosis.dosisEinheit() != null) {
+        var unit =
+            toCodingMapper
+                .mapUnit(wirkstoffDosis.dosisEinheit())
+                .orElseThrow(
+                    () ->
+                        new IllegalArgumentException(
+                            "Dosis unit '%s' of Wirkstoff '%s' has no UCUM mapping"
+                                .formatted(
+                                    wirkstoffDosis.dosisEinheit(), wirkstoffDosis.wirkstoff())));
+        numerator
+            .setUnit(unit.ucumDisplay())
+            .setCode(unit.ucumCode())
+            .setSystem(fhirProps.fhir().systems().ucum());
+      } else {
+        LOG.warn(
+            "Dosis unit of Wirkstoff '{}' is unset. Mapping its dosis without a unit.",
+            wirkstoffDosis.wirkstoff());
+      }
       var strength = new Ratio();
       strength.setNumerator(numerator);
 
@@ -176,8 +166,8 @@ public class WirkstoffMedicationMapper {
         LOG.debug("gesamtvolumen is unset, assuming undiluted medication");
         denominator
             .setValue(1)
-            .setCode("1")
-            .setUnit("{Stueck}")
+            .setUnit("1")
+            .setCode("{Stueck}")
             .setSystem(fhirProps.fhir().systems().ucum());
       }
 
@@ -187,5 +177,19 @@ public class WirkstoffMedicationMapper {
     }
 
     return result;
+  }
+
+  /**
+   * Parses a German decimal such as "3300,00" or "1.500,00". Unlike {@link
+   * java.text.NumberFormat#parse(String)}, it rejects trailing text ("12abc") and dots that are not
+   * thousands separators ("1.5", which NumberFormat reads as 15).
+   */
+  static BigDecimal parseGermanDecimal(String value) {
+    var trimmed = value.trim();
+    if (!GERMAN_DECIMAL.matcher(trimmed).matches()) {
+      throw new IllegalArgumentException(
+          "Dosis '%s' is not a German decimal like 1.500,25".formatted(value));
+    }
+    return new BigDecimal(trimmed.replace(".", "").replace(',', '.'));
   }
 }

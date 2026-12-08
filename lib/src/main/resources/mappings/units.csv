@@ -1,0 +1,6 @@
+unit;ucum_code;ucum_display
+mg;mg;milligram
+µg;ug;microgram
+ml;mL;milliliter
+IE;[iU];international unit
+Mio IE;10*6.[iU];million international unit

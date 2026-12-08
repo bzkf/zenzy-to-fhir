@@ -27,5 +27,8 @@ zenzy-to-fhir:
   mappings:
     wirkstoff:
       extra-path: ""
+    units:
+      # CSV files of further dose unit mappings, overriding the bundled mappings/units.csv
+      extra-paths: []
     provenance:
       enabled: false
