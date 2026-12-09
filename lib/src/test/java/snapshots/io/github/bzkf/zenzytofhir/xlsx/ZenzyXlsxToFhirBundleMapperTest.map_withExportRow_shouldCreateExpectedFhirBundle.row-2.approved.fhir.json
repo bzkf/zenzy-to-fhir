@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/9000008"
       },
+      "note": [ {
+        "text": "Applikationsart: Infusion über 1 Stunde"
+      }, {
+        "text": "Dosierung: Paclitaxel 80 mg/m²"
+      } ],
       "dosageInstruction": [ {
-        "text": "Infusion über 1 Stunde",
         "timing": {
           "event": [ "2019-03-19T00:00:00+01:00" ],
           "repeat": {
@@ -45,8 +49,8 @@
           "coding": [ {
             "system": "http://snomed.info/sct",
             "version": "http://snomed.info/sct/900000000000207008/version/20260301",
-            "code": "36576007",
-            "display": "Infusion (procedure)"
+            "code": "764794000",
+            "display": "Infuse"
           } ]
         },
         "doseAndRate": [ {

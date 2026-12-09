@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/14"
       },
+      "note": [ {
+        "text": "Applikationsart: Kurzinfusion über 30 min"
+      }, {
+        "text": "Dosierung: 500 pro m² (KOF)"
+      } ],
       "dosageInstruction": [ {
-        "text": "Kurzinfusion über 30 min",
         "timing": {
           "event": [ "1999-10-26T09:30:00+02:00" ],
           "repeat": {
@@ -45,8 +49,8 @@
           "coding": [ {
             "system": "http://snomed.info/sct",
             "version": "http://snomed.info/sct/900000000000207008/version/20260301",
-            "code": "36576007",
-            "display": "Infusion (procedure)"
+            "code": "764794000",
+            "display": "Infuse"
           } ]
         },
         "doseAndRate": [ {

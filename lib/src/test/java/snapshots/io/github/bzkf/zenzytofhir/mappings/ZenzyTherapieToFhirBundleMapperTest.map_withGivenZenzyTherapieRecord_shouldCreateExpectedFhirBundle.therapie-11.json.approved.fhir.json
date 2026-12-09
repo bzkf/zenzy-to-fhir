@@ -24,6 +24,9 @@
       "subject": {
         "reference": "Patient/11"
       },
+      "note": [ {
+        "text": "Dosierung: Amphotericin lipos. 1 pro kg (GEW)"
+      } ],
       "dosageInstruction": [ {
         "timing": {
           "event": [ "2009-11-10T15:00:00+01:00" ]

@@ -41,6 +41,25 @@ class ToCodingMapperTest {
   }
 
   @Test
+  void mapApplikationsart_withEmptyCells_shouldReturnNullNotEmptyString() throws IOException {
+    var sut = withExtraUnitPaths();
+
+    assertThat(sut.mapApplikationsart("benzylalkoholfrei"))
+        .hasValueSatisfying(
+            e -> {
+              assertThat(e.routeSnomedCode()).isNull();
+              assertThat(e.methodSnomedCode()).isNull();
+              assertThat(e.durationUcumUnit()).isNull();
+            });
+    assertThat(sut.mapApplikationsart("intraventrikulär"))
+        .hasValueSatisfying(
+            e -> {
+              assertThat(e.routeSnomedCode()).isEqualTo("420287000");
+              assertThat(e.methodSnomedCode()).isNull();
+            });
+  }
+
+  @Test
   void init_withMissingExtraFile_shouldThrow() {
     assertThatThrownBy(() -> withExtraUnitPaths(Path.of("does-not-exist.csv")))
         .isInstanceOf(IllegalStateException.class)
