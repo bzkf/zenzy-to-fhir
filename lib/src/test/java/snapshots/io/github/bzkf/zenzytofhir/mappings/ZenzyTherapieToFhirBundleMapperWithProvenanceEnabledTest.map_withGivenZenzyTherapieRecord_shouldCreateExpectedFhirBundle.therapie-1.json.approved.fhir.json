@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/1"
       },
+      "note": [ {
+        "text": "Applikationsart: Kurzinfusion über 30 min"
+      }, {
+        "text": "Dosierung: Fluorouracil 500 pro m² (KOF)"
+      } ],
       "dosageInstruction": [ {
-        "text": "Kurzinfusion über 30 min",
         "timing": {
           "event": [ "1999-10-26T09:30:00+02:00" ],
           "repeat": {

@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/9000001"
       },
+      "note": [ {
+        "text": "Applikationsart: Bolus i.v."
+      }, {
+        "text": "Dosierung: Fluorouracil 400 mg/m²"
+      } ],
       "dosageInstruction": [ {
-        "text": "Bolus i.v.",
         "timing": {
           "event": [ "2019-04-14T00:00:00+02:00" ]
         },

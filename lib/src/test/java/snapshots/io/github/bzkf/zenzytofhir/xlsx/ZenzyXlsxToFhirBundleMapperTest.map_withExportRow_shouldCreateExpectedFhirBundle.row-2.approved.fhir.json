@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/9000008"
       },
+      "note": [ {
+        "text": "Applikationsart: Infusion über 1 Stunde"
+      }, {
+        "text": "Dosierung: Paclitaxel 80 mg/m²"
+      } ],
       "dosageInstruction": [ {
-        "text": "Infusion über 1 Stunde",
         "timing": {
           "event": [ "2019-03-19T00:00:00+01:00" ],
           "repeat": {

@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/9000006"
       },
+      "note": [ {
+        "text": "Applikationsart: subcutan!"
+      }, {
+        "text": "Dosierung: Bortezomib 1,3 mg/m²"
+      } ],
       "dosageInstruction": [ {
-        "text": "subcutan!",
         "timing": {
           "event": [ "2019-04-01T00:00:00+02:00" ]
         },

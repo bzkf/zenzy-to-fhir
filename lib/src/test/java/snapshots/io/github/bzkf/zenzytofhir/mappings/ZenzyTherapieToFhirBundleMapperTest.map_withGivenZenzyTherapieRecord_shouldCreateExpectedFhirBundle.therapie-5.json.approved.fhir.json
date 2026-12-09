@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/1234556"
       },
+      "note": [ {
+        "text": "Applikationsart: Injectomat-Spritze"
+      }, {
+        "text": "Dosierung: Amphotericin lipos. 1 pro kg (GEW)"
+      } ],
       "dosageInstruction": [ {
-        "text": "Injectomat-Spritze",
         "timing": {
           "event": [ "2009-08-24T14:00:00+02:00" ]
         },

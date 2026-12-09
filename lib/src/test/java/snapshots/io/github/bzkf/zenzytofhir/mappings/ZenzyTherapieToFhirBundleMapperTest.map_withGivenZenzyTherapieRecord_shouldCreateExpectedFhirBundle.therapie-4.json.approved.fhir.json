@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/4"
       },
+      "note": [ {
+        "text": "Applikationsart: Baxterpumpe (SV4) über 24 h"
+      }, {
+        "text": "Dosierung: Fluorouracil 2000 pro m² (KOF); Natriumfolinat 500 pro m² (KOF)"
+      } ],
       "dosageInstruction": [ {
-        "text": "Baxterpumpe (SV4) über 24 h",
         "timing": {
           "event": [ "2007-05-02T00:00:00+02:00" ],
           "repeat": {

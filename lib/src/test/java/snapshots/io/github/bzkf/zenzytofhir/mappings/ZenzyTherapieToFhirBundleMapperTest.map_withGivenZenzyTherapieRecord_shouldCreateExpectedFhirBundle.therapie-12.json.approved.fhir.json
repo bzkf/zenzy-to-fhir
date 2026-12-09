@@ -24,6 +24,9 @@
       "subject": {
         "reference": "Patient/12"
       },
+      "note": [ {
+        "text": "Dosierung: Methotrexat 75 (absolut)"
+      } ],
       "dosageInstruction": [ {
         "timing": {
           "event": [ "2024-06-26T00:00:00+02:00" ]

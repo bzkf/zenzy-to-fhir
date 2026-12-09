@@ -4,8 +4,12 @@ import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
 import io.github.dizuker.tofhir.IdUtils;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.TimeZone;
 import org.hl7.fhir.r4.model.BooleanType;
 import org.hl7.fhir.r4.model.CodeableConcept;
@@ -29,6 +33,7 @@ import org.springframework.util.StringUtils;
 @Service
 public class MedicationRequestMapper {
   private static final Logger LOG = LoggerFactory.getLogger(MedicationRequestMapper.class);
+  private static final String MULTI_ELEMENT_DELIMITER = "\\\\n";
   private static final ZoneId DEFAULT_ZONE_ID = ZoneId.of("Europe/Berlin");
 
   private final FhirProperties fhirProps;
@@ -90,7 +95,11 @@ public class MedicationRequestMapper {
 
     var dosage = new Dosage();
     dosage.setTiming(timing);
-    dosage.setText(therapie.applikationsart());
+    // DosageDE expects either free text or structured dosage, so the texts go into notes instead
+    if (StringUtils.hasText(therapie.applikationsart())) {
+      medicationRequest.addNote().setText("Applikationsart: " + therapie.applikationsart().trim());
+    }
+    dosierungNote(therapie).ifPresent(text -> medicationRequest.addNote().setText(text));
 
     if (StringUtils.hasText(therapie.applikationsart())) {
       var mappedApplikationsart =
@@ -160,5 +169,62 @@ public class MedicationRequestMapper {
     medicationRequest.setMedication(medicationReference);
 
     return medicationRequest;
+  }
+
+  /**
+   * The prescribed dosage of each Wirkstoff, e.g. "Dosierung: Fluorouracil 2000 mg/m² (KOF);
+   * Natriumfolinat 500 mg/m² (KOF)". Only a note: the Dosage's dose is the administered bag, and
+   * DosageDE requires one dose unit per resource, so a per-m² or per-kg dose does not fit there.
+   */
+  static Optional<String> dosierungNote(ZenzyTherapie therapie) {
+    if (!StringUtils.hasText(therapie.dosierung())) {
+      return Optional.empty();
+    }
+    var dosierungen = split(therapie.dosierung());
+    var wirkstoffe = split(therapie.wirkstoff());
+    var einheiten = split(therapie.dosierungEinheit());
+    var arten = split(therapie.dosierungsart());
+
+    var parts = new ArrayList<String>();
+    for (var i = 0; i < dosierungen.size(); i++) {
+      var dosierung = formatDosierung(dosierungen.get(i), part(einheiten, i), part(arten, i));
+      // name each part only if the parts and the Wirkstoffe line up
+      var wirkstoff = wirkstoffe.size() == dosierungen.size() ? wirkstoffe.get(i) : null;
+      parts.add(wirkstoff != null ? wirkstoff + " " + dosierung : dosierung);
+    }
+    return Optional.of("Dosierung: " + String.join("; ", parts));
+  }
+
+  /**
+   * "500" with unit "mg" and Dosierungsart "KOF" becomes "500 mg/m² (KOF)". Without a unit, as in
+   * most Kafka records, the amount stays unitless: "500 pro m² (KOF)". The export gives the whole
+   * Dosierung, e.g. "500 mg/m²", without a Dosierungsart, so it is kept as it is.
+   */
+  private static String formatDosierung(String value, String einheit, String art) {
+    if (art == null) {
+      return einheit != null ? value + " " + einheit : value;
+    }
+    return switch (art.toUpperCase(Locale.ROOT)) {
+      case "KOF" -> perBasis(value, einheit, "m²") + " (KOF)";
+      case "GEW" -> perBasis(value, einheit, "kg") + " (GEW)";
+      case "ABS" -> (einheit != null ? value + " " + einheit : value) + " (absolut)";
+      case "AUC" -> "AUC " + value;
+      default -> (einheit != null ? value + " " + einheit : value) + " (" + art + ")";
+    };
+  }
+
+  private static String perBasis(String value, String einheit, String basis) {
+    return einheit != null ? value + " " + einheit + "/" + basis : value + " pro " + basis;
+  }
+
+  private static List<String> split(String value) {
+    if (!StringUtils.hasText(value)) {
+      return List.of();
+    }
+    return Arrays.stream(value.split(MULTI_ELEMENT_DELIMITER)).map(String::trim).toList();
+  }
+
+  private static String part(List<String> parts, int index) {
+    return index < parts.size() && StringUtils.hasText(parts.get(index)) ? parts.get(index) : null;
   }
 }

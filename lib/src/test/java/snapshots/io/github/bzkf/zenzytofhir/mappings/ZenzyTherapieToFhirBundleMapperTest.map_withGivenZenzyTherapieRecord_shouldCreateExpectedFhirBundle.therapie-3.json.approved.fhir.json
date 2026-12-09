@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/3"
       },
+      "note": [ {
+        "text": "Applikationsart: subkutan"
+      }, {
+        "text": "Dosierung: Azacitidine 37,5 pro m² (KOF)"
+      } ],
       "dosageInstruction": [ {
-        "text": "subkutan",
         "timing": {
           "event": [ "2010-10-11T00:00:00+02:00" ]
         },
