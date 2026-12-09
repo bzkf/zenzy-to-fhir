@@ -9,8 +9,6 @@ import org.hl7.fhir.r4.model.Enumerations;
 import org.hl7.fhir.r4.model.Identifier;
 import org.hl7.fhir.r4.model.Medication;
 import org.hl7.fhir.r4.model.Medication.MedicationStatus;
-import org.hl7.fhir.r4.model.Quantity;
-import org.hl7.fhir.r4.model.Ratio;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -73,21 +71,6 @@ public class TraegerLoesungMedicationMapper {
     }
 
     medication.setCode(codeableConcept);
-
-    var quantity =
-        new Quantity()
-            .setValue(1)
-            .setUnit("milliliter")
-            .setCode("mL")
-            .setSystem(fhirProps.fhir().systems().ucum());
-    var denominator =
-        new Quantity()
-            .setValue(1)
-            .setUnit("1")
-            .setCode("{Stueck}")
-            .setSystem(fhirProps.fhir().systems().ucum());
-    var amount = new Ratio().setNumerator(quantity).setDenominator(denominator);
-    medication.setAmount(amount);
 
     // MII Medications require ingredient to be set, including at least one coding
     medication

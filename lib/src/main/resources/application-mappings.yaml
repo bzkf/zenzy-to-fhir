@@ -24,9 +24,11 @@ fhir:
     mii-medication-request: "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest${fhir.profiles.versions.mii-medikation}"
 
 zenzy-to-fhir:
-  version: "0.1.9" # x-release-please-version
   mappings:
     wirkstoff:
       extra-path: ""
+    units:
+      # CSV files of further dose unit mappings, overriding the bundled mappings/units.csv
+      extra-paths: []
     provenance:
       enabled: false

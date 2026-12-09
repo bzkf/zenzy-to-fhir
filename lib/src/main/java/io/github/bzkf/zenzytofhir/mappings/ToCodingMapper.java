@@ -3,14 +3,18 @@ package io.github.bzkf.zenzytofhir.mappings;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import com.fasterxml.jackson.dataformat.csv.CsvSchema;
+import io.github.bzkf.zenzytofhir.mappings.config.ZenzyToFhirConfig;
 import io.github.bzkf.zenzytofhir.models.MappedApplikationsart;
 import io.github.bzkf.zenzytofhir.models.MappedTraegerloesung;
+import io.github.bzkf.zenzytofhir.models.MappedUnit;
 import io.github.bzkf.zenzytofhir.models.MappedWirkstoff;
 import jakarta.annotation.PostConstruct;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.NonNull;
@@ -24,9 +28,17 @@ public class ToCodingMapper {
   private final Map<String, MappedApplikationsart> applikationsartMapping = new HashMap<>();
   private final Map<String, MappedTraegerloesung> traegerloesungMapping = new HashMap<>();
   private final Map<String, MappedWirkstoff> wirkstoffMapping = new HashMap<>();
+  private final Map<String, MappedUnit> unitMapping = new HashMap<>();
+  private final List<Path> extraUnitPaths;
 
   @Value("${zenzy-to-fhir.mappings.wirkstoff.extra-path:}")
   private String extraWirkstoffPath;
+
+  public ToCodingMapper(ZenzyToFhirConfig config) {
+    var units = config.mappings() != null ? config.mappings().units() : null;
+    this.extraUnitPaths =
+        units != null && units.extraPaths() != null ? units.extraPaths() : List.of();
+  }
 
   @PostConstruct
   public void init() throws IOException {
@@ -72,6 +84,33 @@ public class ToCodingMapper {
       wirkstoffMapping.put(row.wirkstoff(), row);
     }
 
+    resource = new ClassPathResource("mappings/units.csv");
+    values =
+        mapper
+            .readerFor(MappedUnit.class)
+            .with(schema)
+            .readValues(resource.getInputStream())
+            .readAll();
+    for (var value : values) {
+      var row = (MappedUnit) value;
+      unitMapping.put(row.unit(), row);
+    }
+
+    // unlike the Wirkstoff mappings, a missing file is an error, as unmapped units fail the mapping
+    for (var extraPath : extraUnitPaths) {
+      if (!Files.isRegularFile(extraPath)) {
+        throw new IllegalStateException(
+            "The extra unit mappings file " + extraPath + " does not exist");
+      }
+      try (var stream = Files.newInputStream(extraPath)) {
+        values = mapper.readerFor(MappedUnit.class).with(schema).readValues(stream).readAll();
+      }
+      for (var value : values) {
+        var row = (MappedUnit) value;
+        unitMapping.put(row.unit(), row);
+      }
+    }
+
     // Load extra wirkstoff mappings if path is configured
     if (StringUtils.hasText(extraWirkstoffPath)) {
       var extraPath = Paths.get(extraWirkstoffPath);
@@ -98,6 +137,11 @@ public class ToCodingMapper {
   public Optional<MappedTraegerloesung> mapTraegerloesung(@NonNull String traegerloesungText) {
     var traegerloesung = traegerloesungMapping.get(traegerloesungText.trim());
     return Optional.ofNullable(traegerloesung);
+  }
+
+  /** The UCUM code and display of a Zenzy dose unit such as "mg" or "Mio IE". */
+  public Optional<MappedUnit> mapUnit(@NonNull String unitText) {
+    return Optional.ofNullable(unitMapping.get(unitText.trim()));
   }
 
   public Optional<MappedWirkstoff> mapWirkstoff(@NonNull String wirkstoffText) {

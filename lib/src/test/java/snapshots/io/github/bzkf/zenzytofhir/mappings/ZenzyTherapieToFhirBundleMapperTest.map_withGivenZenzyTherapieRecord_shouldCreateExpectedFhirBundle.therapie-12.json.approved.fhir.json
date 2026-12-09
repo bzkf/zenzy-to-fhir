@@ -78,9 +78,9 @@
         "strength": {
           "numerator": {
             "value": 2.0,
-            "unit": "1",
+            "unit": "milliliter",
             "system": "http://unitsofmeasure.org",
-            "code": "{Stueck}"
+            "code": "mL"
           },
           "denominator": {
             "value": 2.0,
@@ -97,10 +97,7 @@
         "isActive": true,
         "strength": {
           "numerator": {
-            "value": 75.0,
-            "unit": "{Stueck}",
-            "system": "http://unitsofmeasure.org",
-            "code": "1"
+            "value": 75.0
           },
           "denominator": {
             "value": 2.0,
@@ -137,20 +134,6 @@
         "text": "Methotrexat"
       },
       "status": "active",
-      "amount": {
-        "numerator": {
-          "value": 1,
-          "unit": "mg",
-          "system": "http://unitsofmeasure.org",
-          "code": "mg"
-        },
-        "denominator": {
-          "value": 1,
-          "unit": "{Stueck}",
-          "system": "http://unitsofmeasure.org",
-          "code": "1"
-        }
-      },
       "ingredient": [ {
         "itemCodeableConcept": {
           "coding": [ {
@@ -193,20 +176,6 @@
         "text": "NaCl 0.9%"
       },
       "status": "active",
-      "amount": {
-        "numerator": {
-          "value": 1,
-          "unit": "milliliter",
-          "system": "http://unitsofmeasure.org",
-          "code": "mL"
-        },
-        "denominator": {
-          "value": 1,
-          "unit": "1",
-          "system": "http://unitsofmeasure.org",
-          "code": "{Stueck}"
-        }
-      },
       "ingredient": [ {
         "itemCodeableConcept": {
           "coding": [ {

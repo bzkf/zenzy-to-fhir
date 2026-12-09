@@ -80,16 +80,13 @@
         "isActive": true,
         "strength": {
           "numerator": {
-            "value": 65.0,
-            "unit": "{Stueck}",
-            "system": "http://unitsofmeasure.org",
-            "code": "1"
+            "value": 65.0
           },
           "denominator": {
             "value": 1,
-            "unit": "{Stueck}",
+            "unit": "1",
             "system": "http://unitsofmeasure.org",
-            "code": "1"
+            "code": "{Stueck}"
           }
         }
       } ]
@@ -120,20 +117,6 @@
         "text": "Azacitidine"
       },
       "status": "active",
-      "amount": {
-        "numerator": {
-          "value": 1,
-          "unit": "mg",
-          "system": "http://unitsofmeasure.org",
-          "code": "mg"
-        },
-        "denominator": {
-          "value": 1,
-          "unit": "{Stueck}",
-          "system": "http://unitsofmeasure.org",
-          "code": "1"
-        }
-      },
       "ingredient": [ {
         "itemCodeableConcept": {
           "coding": [ {
