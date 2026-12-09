@@ -124,19 +124,21 @@ public class MedicationRequestMapper {
           dosage.setMethod(method);
         }
 
-        var repeat = new TimingRepeatComponent();
-        timing.setRepeat(repeat);
+        if (applikationsart.duration() != null || applikationsart.durationMax() != null) {
+          var repeat = new TimingRepeatComponent();
+          timing.setRepeat(repeat);
 
-        if (applikationsart.duration() != null) {
-          repeat.setDuration(applikationsart.duration());
-        }
+          if (applikationsart.duration() != null) {
+            repeat.setDuration(applikationsart.duration());
+          }
 
-        if (applikationsart.durationMax() != null) {
-          repeat.setDurationMax(applikationsart.durationMax());
-        }
+          if (applikationsart.durationMax() != null) {
+            repeat.setDurationMax(applikationsart.durationMax());
+          }
 
-        if (applikationsart.durationUcumUnit() != null) {
-          repeat.setDurationUnit(UnitsOfTime.fromCode(applikationsart.durationUcumUnit()));
+          if (applikationsart.durationUcumUnit() != null) {
+            repeat.setDurationUnit(UnitsOfTime.fromCode(applikationsart.durationUcumUnit()));
+          }
         }
       } else {
         LOG.warn("Applikationsart '{}' could not be mapped", therapie.applikationsart());
