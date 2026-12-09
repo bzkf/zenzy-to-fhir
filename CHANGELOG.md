@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.2.0](https://github.com/bzkf/zenzy-to-fhir/compare/v0.1.9...v0.2.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* a dose unit without a UCUM mapping, a missing extra units file, or a Dosis that is not a German decimal now fails the mapping. Records without DOSISEINHEIT no longer get "mg".
+* MedicationRequest and Medication identifiers and ids are now derived from the Herstellungs-ID instead of NR, as the exports have no NR. Previously published resources get new ids and need to be reloaded. Records without a Herstellungs-ID (therapies ordered but not yet prepared) are no longer mapped. The MDC key "nr" is replaced by "herstellungsId".
+
+### Features
+
+* add Spring Boot Actuator with Prometheus metrics support ([#37](https://github.com/bzkf/zenzy-to-fhir/issues/37)) ([e0d6ce7](https://github.com/bzkf/zenzy-to-fhir/commit/e0d6ce7820113723c14fcf03e75d398d35810609))
+* added display value for referenced medication ([#35](https://github.com/bzkf/zenzy-to-fhir/issues/35)) ([48246b3](https://github.com/bzkf/zenzy-to-fhir/commit/48246b3f7aafa65bae1c63a3a120c4db5a62458b))
+* import Zenzy .xlsx exports and identify records by Herstellungs-ID ([#39](https://github.com/bzkf/zenzy-to-fhir/issues/39)) ([7ab2e72](https://github.com/bzkf/zenzy-to-fhir/commit/7ab2e729f6ffa2b818ccd440f3d06b5a5665cbf0))
+
+
+### Bug Fixes
+
+* move dosierung and applikationsart to notes ([#41](https://github.com/bzkf/zenzy-to-fhir/issues/41)) ([d786268](https://github.com/bzkf/zenzy-to-fhir/commit/d7862684c65768f826e66e3dee7a38e2038c0765))
+* simplify data absent if ingredient is missing ([#38](https://github.com/bzkf/zenzy-to-fhir/issues/38)) ([0d6224b](https://github.com/bzkf/zenzy-to-fhir/commit/0d6224ba2d64a6f374188db4290afe875966b705))
+* simplify version and fix dosage ([#40](https://github.com/bzkf/zenzy-to-fhir/issues/40)) ([746c971](https://github.com/bzkf/zenzy-to-fhir/commit/746c97119b914a8dfd3d16e5f7d0054bfa6b2802))
+
 ## [0.1.9](https://github.com/bzkf/zenzy-to-fhir/compare/v0.1.8...v0.1.9) (2026-03-31)
 
 
