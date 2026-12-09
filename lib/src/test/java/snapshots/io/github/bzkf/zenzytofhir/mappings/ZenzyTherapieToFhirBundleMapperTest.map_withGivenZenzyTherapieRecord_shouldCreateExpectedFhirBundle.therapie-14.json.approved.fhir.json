@@ -180,11 +180,6 @@
         "value": "testwirkstoff-unbekannt"
       } ],
       "code": {
-        "coding": [ {
-          "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
-          "code": "unknown",
-          "display": "Unknown"
-        } ],
         "text": "Testwirkstoff unbekannt"
       },
       "status": "active",
@@ -216,11 +211,6 @@
         "value": "testwirkstoff-ohne-atc"
       } ],
       "code": {
-        "coding": [ {
-          "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
-          "code": "unknown",
-          "display": "Unknown"
-        } ],
         "text": "Testwirkstoff ohne ATC"
       },
       "status": "active",

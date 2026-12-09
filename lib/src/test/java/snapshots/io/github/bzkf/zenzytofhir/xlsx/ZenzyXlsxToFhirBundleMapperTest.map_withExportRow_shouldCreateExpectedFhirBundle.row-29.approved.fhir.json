@@ -111,11 +111,6 @@
         "value": "azacitidin"
       } ],
       "code": {
-        "coding": [ {
-          "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
-          "code": "unknown",
-          "display": "Unknown"
-        } ],
         "text": "Azacitidin"
       },
       "status": "active",

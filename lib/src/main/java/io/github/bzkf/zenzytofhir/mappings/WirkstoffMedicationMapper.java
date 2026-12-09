@@ -88,15 +88,11 @@ public class WirkstoffMedicationMapper {
       var maybeMapped = toCodingMapper.mapWirkstoff(wirkstoffDosis.wirkstoff());
       if (maybeMapped.isPresent()) {
         var mapped = maybeMapped.get();
-        var atc = fhirProps.fhir().codings().atc();
+        // Medication.code is optional in the MII profile: without an ATC code, only its text is set
         if (StringUtils.hasText(mapped.atcCode())) {
+          var atc = fhirProps.fhir().codings().atc();
           atc.setCode(mapped.atcCode()).setDisplay(mapped.atcDisplay());
           medicationCode.addCoding(atc);
-        } else {
-          // MII Medications require code to be set
-          medicationCode.addCoding(
-              DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.UNKNOWN)
-                  .getCodingFirstRep());
         }
 
         if (StringUtils.hasText(mapped.snomedCode())) {
@@ -118,9 +114,6 @@ public class WirkstoffMedicationMapper {
 
       } else {
         LOG.warn("Couldn't map wirkstoff {}", wirkstoffDosis.wirkstoff());
-        medicationCode.addCoding(
-            DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.UNKNOWN)
-                .getCodingFirstRep());
         // MII Medications require ingredient to be set, including at least one coding
         medication
             .addIngredient()
