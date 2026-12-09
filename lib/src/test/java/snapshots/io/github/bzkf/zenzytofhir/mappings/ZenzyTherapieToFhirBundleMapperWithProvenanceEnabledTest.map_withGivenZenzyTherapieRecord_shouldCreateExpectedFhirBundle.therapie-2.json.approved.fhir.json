@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/2"
       },
+      "note": [ {
+        "text": "Applikationsart: Infusion über 1,5 -3 Stunden"
+      }, {
+        "text": "Dosierung: Fluorouracil 500 pro m² (KOF)"
+      } ],
       "dosageInstruction": [ {
-        "text": "Infusion über 1,5 -3 Stunden",
         "timing": {
           "event": [ "1999-10-25T09:30:00+02:00" ],
           "repeat": {
@@ -46,8 +50,8 @@
           "coding": [ {
             "system": "http://snomed.info/sct",
             "version": "http://snomed.info/sct/900000000000207008/version/20260301",
-            "code": "36576007",
-            "display": "Infusion (procedure)"
+            "code": "764794000",
+            "display": "Infuse"
           } ]
         },
         "doseAndRate": [ {

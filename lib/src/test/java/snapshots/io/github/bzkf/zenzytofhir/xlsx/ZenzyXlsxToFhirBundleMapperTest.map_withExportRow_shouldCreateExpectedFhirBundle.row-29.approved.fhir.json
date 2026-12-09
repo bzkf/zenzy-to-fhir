@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/9000004"
       },
+      "note": [ {
+        "text": "Applikationsart: subkutan, Teildosis"
+      }, {
+        "text": "Dosierung: Azacitidin 75 mg/m²"
+      } ],
       "dosageInstruction": [ {
-        "text": "subkutan, Teildosis",
         "timing": {
           "event": [ "2019-05-11T00:00:00+02:00" ]
         },
@@ -41,8 +45,8 @@
           "coding": [ {
             "system": "http://snomed.info/sct",
             "version": "http://snomed.info/sct/900000000000207008/version/20260301",
-            "code": "300036000",
-            "display": "Subcutaneous infusion (procedure)"
+            "code": "740685003",
+            "display": "Inject"
           } ]
         },
         "doseAndRate": [ {

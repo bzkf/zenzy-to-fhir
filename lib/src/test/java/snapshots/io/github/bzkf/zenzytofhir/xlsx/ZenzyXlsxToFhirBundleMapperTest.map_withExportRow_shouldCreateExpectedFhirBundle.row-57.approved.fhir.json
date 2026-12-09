@@ -24,8 +24,12 @@
       "subject": {
         "reference": "Patient/9000002"
       },
+      "note": [ {
+        "text": "Applikationsart: Infusion über 24 Stunden"
+      }, {
+        "text": "Dosierung: Fluorouracil 2000 mg/m²; Natriumfolinat 500 mg/m²"
+      } ],
       "dosageInstruction": [ {
-        "text": "Infusion über 24 Stunden",
         "timing": {
           "event": [ "2019-09-23T00:00:00+02:00" ],
           "repeat": {
@@ -45,8 +49,8 @@
           "coding": [ {
             "system": "http://snomed.info/sct",
             "version": "http://snomed.info/sct/900000000000207008/version/20260301",
-            "code": "36576007",
-            "display": "Infusion (procedure)"
+            "code": "764794000",
+            "display": "Infuse"
           } ]
         },
         "doseAndRate": [ {

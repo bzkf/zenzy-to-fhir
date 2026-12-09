@@ -2,6 +2,7 @@ package io.github.bzkf.zenzytofhir.mappings;
 
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.dataformat.csv.CsvMapper;
+import com.fasterxml.jackson.dataformat.csv.CsvParser;
 import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import io.github.bzkf.zenzytofhir.mappings.config.ZenzyToFhirConfig;
 import io.github.bzkf.zenzytofhir.models.MappedApplikationsart;
@@ -43,7 +44,11 @@ public class ToCodingMapper {
   @PostConstruct
   public void init() throws IOException {
     var mapper =
-        CsvMapper.builder().propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE).build();
+        CsvMapper.builder()
+            .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
+            // empty cells must become null, not "", so unset codes are skipped by the mappers
+            .enable(CsvParser.Feature.EMPTY_STRING_AS_NULL)
+            .build();
 
     var schema = CsvSchema.emptySchema().withHeader().withColumnSeparator(';');
 
