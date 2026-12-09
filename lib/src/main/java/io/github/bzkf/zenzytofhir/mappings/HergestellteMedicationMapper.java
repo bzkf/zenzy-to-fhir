@@ -60,26 +60,28 @@ public class HergestellteMedicationMapper {
       medication.setAmount(amount);
     }
 
-    if (traegerLoesung != null
-        && therapie.gesamtvolumenNumeric() != null
-        && therapie.gesamtvolumenNumeric() > 0) {
-      var numerator =
-          new Quantity()
-              .setValue(therapie.gesamtvolumenNumeric())
-              .setUnit("1")
-              .setCode("{Stueck}")
-              .setSystem(fhirProps.fhir().systems().ucum());
-      var denominator =
-          new Quantity()
-              .setValue(therapie.gesamtvolumenNumeric())
-              .setUnit("milliliter")
-              .setCode("mL")
-              .setSystem(fhirProps.fhir().systems().ucum());
-      var strength = new Ratio().setNumerator(numerator).setDenominator(denominator);
-      medication.addIngredient().setIsActive(false).setItem(traegerLoesung).setStrength(strength);
-    } else {
-      LOG.error(
-          "Traegerloesung '{}' is set but the gesamtvolumen isn't", therapie.traegerloesung());
+    if (traegerLoesung != null) {
+      var ingredient = medication.addIngredient().setIsActive(false).setItem(traegerLoesung);
+      if (therapie.gesamtvolumenNumeric() != null && therapie.gesamtvolumenNumeric() > 0) {
+        // the volume of the Traegerloesung in the volume of the prepared medication
+        var numerator =
+            new Quantity()
+                .setValue(therapie.gesamtvolumenNumeric())
+                .setUnit("milliliter")
+                .setCode("mL")
+                .setSystem(fhirProps.fhir().systems().ucum());
+        var denominator =
+            new Quantity()
+                .setValue(therapie.gesamtvolumenNumeric())
+                .setUnit("milliliter")
+                .setCode("mL")
+                .setSystem(fhirProps.fhir().systems().ucum());
+        ingredient.setStrength(new Ratio().setNumerator(numerator).setDenominator(denominator));
+      } else {
+        LOG.warn(
+            "Traegerloesung '{}' is set but the gesamtvolumen isn't. Leaving its strength unset.",
+            therapie.traegerloesung());
+      }
     }
 
     for (var wirkstoff : wirkstoffe) {

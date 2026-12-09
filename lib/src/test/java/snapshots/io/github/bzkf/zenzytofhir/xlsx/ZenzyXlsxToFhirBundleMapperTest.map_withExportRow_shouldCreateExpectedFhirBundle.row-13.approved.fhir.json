@@ -81,15 +81,15 @@
         "strength": {
           "numerator": {
             "value": 776.0,
-            "unit": "{Stueck}",
+            "unit": "milligram",
             "system": "http://unitsofmeasure.org",
-            "code": "1"
+            "code": "mg"
           },
           "denominator": {
             "value": 1,
-            "unit": "{Stueck}",
+            "unit": "1",
             "system": "http://unitsofmeasure.org",
-            "code": "1"
+            "code": "{Stueck}"
           }
         }
       } ]
@@ -120,20 +120,6 @@
         "text": "Fluorouracil"
       },
       "status": "active",
-      "amount": {
-        "numerator": {
-          "value": 1,
-          "unit": "mg",
-          "system": "http://unitsofmeasure.org",
-          "code": "mg"
-        },
-        "denominator": {
-          "value": 1,
-          "unit": "{Stueck}",
-          "system": "http://unitsofmeasure.org",
-          "code": "1"
-        }
-      },
       "ingredient": [ {
         "itemCodeableConcept": {
           "coding": [ {

@@ -95,9 +95,9 @@
         "strength": {
           "numerator": {
             "value": 25.0,
-            "unit": "1",
+            "unit": "milliliter",
             "system": "http://unitsofmeasure.org",
-            "code": "{Stueck}"
+            "code": "mL"
           },
           "denominator": {
             "value": 25.0,
@@ -114,10 +114,7 @@
         "isActive": true,
         "strength": {
           "numerator": {
-            "value": 5.0,
-            "unit": "{Stueck}",
-            "system": "http://unitsofmeasure.org",
-            "code": "1"
+            "value": 5.0
           },
           "denominator": {
             "value": 25.0,
@@ -154,20 +151,6 @@
         "text": "Amphotericin lipos."
       },
       "status": "active",
-      "amount": {
-        "numerator": {
-          "value": 1,
-          "unit": "mg",
-          "system": "http://unitsofmeasure.org",
-          "code": "mg"
-        },
-        "denominator": {
-          "value": 1,
-          "unit": "{Stueck}",
-          "system": "http://unitsofmeasure.org",
-          "code": "1"
-        }
-      },
       "ingredient": [ {
         "itemCodeableConcept": {
           "coding": [ {
@@ -210,20 +193,6 @@
         "text": "Glucose 5%"
       },
       "status": "active",
-      "amount": {
-        "numerator": {
-          "value": 1,
-          "unit": "milliliter",
-          "system": "http://unitsofmeasure.org",
-          "code": "mL"
-        },
-        "denominator": {
-          "value": 1,
-          "unit": "1",
-          "system": "http://unitsofmeasure.org",
-          "code": "{Stueck}"
-        }
-      },
       "ingredient": [ {
         "itemCodeableConcept": {
           "coding": [ {

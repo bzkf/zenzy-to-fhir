@@ -1,0 +1,218 @@
+{
+  "resourceType": "Bundle",
+  "id": "cf60a70e920230e72f4083c60e88482c08e400436e1e3423161174999baf637d",
+  "type": "transaction",
+  "entry": [ {
+    "fullUrl": "MedicationRequest/cf60a70e920230e72f4083c60e88482c08e400436e1e3423161174999baf637d",
+    "resource": {
+      "resourceType": "MedicationRequest",
+      "id": "cf60a70e920230e72f4083c60e88482c08e400436e1e3423161174999baf637d",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-request-id",
+        "value": "12345678915"
+      } ],
+      "status": "active",
+      "intent": "order",
+      "reportedBoolean": false,
+      "medicationReference": {
+        "reference": "Medication/d35f10b297fd7c5e554fa685425dbd9b17ecc4b994eb1f54bbb838f995d97a33",
+        "display": "Fluorouracil in Glucose 5%"
+      },
+      "subject": {
+        "reference": "Patient/1"
+      },
+      "dosageInstruction": [ {
+        "text": "Kurzinfusion über 30 min",
+        "timing": {
+          "event": [ "1999-10-26T09:30:00+02:00" ],
+          "repeat": {
+            "duration": 30.0,
+            "durationUnit": "min"
+          }
+        },
+        "route": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "47625008",
+            "display": "Intravenous route"
+          } ]
+        },
+        "method": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "36576007",
+            "display": "Infusion (procedure)"
+          } ]
+        },
+        "doseAndRate": [ {
+          "doseQuantity": {
+            "value": 1,
+            "unit": "1",
+            "system": "http://unitsofmeasure.org",
+            "code": "{Stueck}"
+          }
+        } ]
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "MedicationRequest/cf60a70e920230e72f4083c60e88482c08e400436e1e3423161174999baf637d"
+    }
+  }, {
+    "fullUrl": "Medication/d35f10b297fd7c5e554fa685425dbd9b17ecc4b994eb1f54bbb838f995d97a33",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "d35f10b297fd7c5e554fa685425dbd9b17ecc4b994eb1f54bbb838f995d97a33",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-medication-id",
+        "value": "12345678915"
+      } ],
+      "status": "active",
+      "amount": {
+        "numerator": {
+          "value": 500.0,
+          "unit": "milliliter",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "1",
+          "system": "http://unitsofmeasure.org",
+          "code": "{Stueck}"
+        }
+      },
+      "ingredient": [ {
+        "itemReference": {
+          "reference": "Medication/43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a",
+          "display": "Glucose 5%"
+        },
+        "isActive": false,
+        "strength": {
+          "numerator": {
+            "value": 500.0,
+            "unit": "milliliter",
+            "system": "http://unitsofmeasure.org",
+            "code": "mL"
+          },
+          "denominator": {
+            "value": 500.0,
+            "unit": "milliliter",
+            "system": "http://unitsofmeasure.org",
+            "code": "mL"
+          }
+        }
+      }, {
+        "itemReference": {
+          "reference": "Medication/0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed",
+          "display": "Fluorouracil"
+        },
+        "isActive": true,
+        "strength": {
+          "numerator": {
+            "value": 900.0,
+            "unit": "millimole",
+            "system": "http://unitsofmeasure.org",
+            "code": "mmol"
+          },
+          "denominator": {
+            "value": 500.0,
+            "unit": "milliliter",
+            "system": "http://unitsofmeasure.org",
+            "code": "mL"
+          }
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/d35f10b297fd7c5e554fa685425dbd9b17ecc4b994eb1f54bbb838f995d97a33"
+    }
+  }, {
+    "fullUrl": "Medication/0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-wirkstoff-medication-id",
+        "value": "fluorouracil"
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "version": "2026",
+          "code": "L01BC02",
+          "display": "Fluorouracil"
+        } ],
+        "text": "Fluorouracil"
+      },
+      "status": "active",
+      "ingredient": [ {
+        "itemCodeableConcept": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+            "code": "387172005",
+            "display": "Fluorouracil (substance)"
+          } ]
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/0f0afcc1be19f786831dd70d69bc15fee112fdde59b2fb92d986f89abc3dc3ed"
+    }
+  }, {
+    "fullUrl": "Medication/43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/zenzy-to-fhir/identifiers/therapie-traegerloesung-medication-id",
+        "value": "glucose-5"
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/900000000000207008/version/20260301",
+          "code": "1268457003",
+          "display": "Product containing precisely glucose 50 milligram/1 milliliter conventional release solution for infusion and/or injection (clinical drug)"
+        }, {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "version": "2026",
+          "code": "B05BA11",
+          "display": "Glucose"
+        } ],
+        "text": "Glucose 5%"
+      },
+      "status": "active",
+      "ingredient": [ {
+        "itemCodeableConcept": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+            "code": "not-applicable",
+            "display": "Not Applicable"
+          } ]
+        }
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/43fb1bc7fb5e5d04e957db423e5cfb31e96ccb8d9e3f2eb8a2414c3e91afcd4a"
+    }
+  } ]
+}
