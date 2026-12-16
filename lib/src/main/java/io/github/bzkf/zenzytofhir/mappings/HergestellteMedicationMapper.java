@@ -1,5 +1,6 @@
 package io.github.bzkf.zenzytofhir.mappings;
 
+import de.medizininformatikinitiative.kerndatensatz.medikation.Medikation;
 import io.github.bzkf.zenzytofhir.models.MedicationAndStrength;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
 import io.github.dizuker.tofhir.IdUtils;
@@ -32,7 +33,7 @@ public class HergestellteMedicationMapper {
       @NonNull List<MedicationAndStrength> wirkstoffe,
       @Nullable Reference traegerLoesung) {
     var medication = new Medication();
-    medication.getMeta().addProfile(fhirProps.getProfiles().miiMedication());
+    medication.getMeta().addProfile(Medikation.Profiles.miiPrMedikationMedication());
 
     var identifier =
         new Identifier()

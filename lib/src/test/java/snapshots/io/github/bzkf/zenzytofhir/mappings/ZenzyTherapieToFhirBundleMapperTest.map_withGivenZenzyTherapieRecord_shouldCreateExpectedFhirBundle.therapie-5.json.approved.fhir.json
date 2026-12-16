@@ -196,16 +196,7 @@
         } ],
         "text": "Glucose 5%"
       },
-      "status": "active",
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
-            "code": "not-applicable",
-            "display": "Not Applicable"
-          } ]
-        }
-      } ]
+      "status": "active"
     },
     "request": {
       "method": "PUT",

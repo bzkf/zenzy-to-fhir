@@ -1,5 +1,6 @@
 package io.github.bzkf.zenzytofhir.mappings;
 
+import de.medizininformatikinitiative.kerndatensatz.medikation.Medikation;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
 import io.github.dizuker.tofhir.IdUtils;
 import java.time.ZoneId;
@@ -51,7 +52,7 @@ public class MedicationRequestMapper {
       @NonNull Reference patient) {
     // Mapping logic to convert ZenzyTherapieRecord to FHIR Bundle goes here
     var medicationRequest = new MedicationRequest();
-    medicationRequest.getMeta().addProfile(fhirProps.getProfiles().miiMedicationRequest());
+    medicationRequest.getMeta().addProfile(Medikation.Profiles.miiPrMedikationMedicationRequest());
 
     var identifier =
         new Identifier()
