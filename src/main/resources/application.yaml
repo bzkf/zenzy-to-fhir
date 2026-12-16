@@ -1,4 +1,4 @@
-app-version: 0.1.9 # x-release-please-version
+app-version: 0.2.0 # x-release-please-version
 
 spring:
   application:
