@@ -8,6 +8,7 @@ import ca.uhn.fhir.context.FhirContext;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import io.github.bzkf.zenzytofhir.FhirScrubbers;
 import io.github.bzkf.zenzytofhir.ProfileTestConfig;
 import io.github.bzkf.zenzytofhir.mappings.config.ZenzyToFhirConfig;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
@@ -71,7 +72,12 @@ class ZenzyTherapieToFhirBundleMapperTest {
     var fhirParser = fhirContext.newJsonParser().setPrettyPrint(true);
     var fhirJson = fhirParser.encodeResourceToString(mapped.get());
     Approvals.verify(
-        fhirJson, Approvals.NAMES.withParameters(sourceFile).forFile().withExtension(".fhir.json"));
+        fhirJson,
+        Approvals.NAMES
+            .withParameters(sourceFile)
+            .withScrubber(FhirScrubbers.PROFILE_VERSION)
+            .forFile()
+            .withExtension(".fhir.json"));
   }
 
   @ParameterizedTest

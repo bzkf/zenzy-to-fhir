@@ -186,17 +186,7 @@
       "code": {
         "text": "Testwirkstoff unbekannt"
       },
-      "status": "active",
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
-            "code": "unknown",
-            "display": "Unknown"
-          } ],
-          "text": "Testwirkstoff unbekannt"
-        }
-      } ]
+      "status": "active"
     },
     "request": {
       "method": "PUT",
@@ -254,16 +244,7 @@
         } ],
         "text": "Testwirkstoff ohne SNOMED"
       },
-      "status": "active",
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
-            "code": "not-applicable",
-            "display": "Not Applicable"
-          } ]
-        }
-      } ]
+      "status": "active"
     },
     "request": {
       "method": "PUT",
@@ -295,16 +276,7 @@
         } ],
         "text": "Glucose 5%"
       },
-      "status": "active",
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
-            "code": "not-applicable",
-            "display": "Not Applicable"
-          } ]
-        }
-      } ]
+      "status": "active"
     },
     "request": {
       "method": "PUT",

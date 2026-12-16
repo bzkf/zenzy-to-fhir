@@ -1,11 +1,10 @@
 package io.github.bzkf.zenzytofhir.mappings;
 
+import de.medizininformatikinitiative.kerndatensatz.medikation.Medikation;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
-import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import io.github.dizuker.tofhir.IdUtils;
 import java.util.Optional;
 import org.hl7.fhir.r4.model.CodeableConcept;
-import org.hl7.fhir.r4.model.Enumerations;
 import org.hl7.fhir.r4.model.Identifier;
 import org.hl7.fhir.r4.model.Medication;
 import org.hl7.fhir.r4.model.Medication.MedicationStatus;
@@ -33,7 +32,7 @@ public class TraegerLoesungMedicationMapper {
     }
 
     var medication = new Medication();
-    medication.getMeta().addProfile(fhirProps.getProfiles().miiMedication());
+    medication.getMeta().addProfile(Medikation.Profiles.miiPrMedikationMedication());
 
     var identifier =
         new Identifier()
@@ -71,11 +70,6 @@ public class TraegerLoesungMedicationMapper {
     }
 
     medication.setCode(codeableConcept);
-
-    // MII Medications require ingredient to be set, including at least one coding
-    medication
-        .addIngredient()
-        .setItem(DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.NOTAPPLICABLE));
 
     return Optional.of(medication);
   }

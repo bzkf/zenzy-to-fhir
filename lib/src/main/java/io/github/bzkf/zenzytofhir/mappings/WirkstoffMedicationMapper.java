@@ -1,9 +1,9 @@
 package io.github.bzkf.zenzytofhir.mappings;
 
+import de.medizininformatikinitiative.kerndatensatz.medikation.Medikation;
 import io.github.bzkf.zenzytofhir.models.MedicationAndStrength;
 import io.github.bzkf.zenzytofhir.models.WirkstoffDosis;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
-import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import io.github.dizuker.tofhir.IdUtils;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import org.hl7.fhir.r4.model.CodeableConcept;
-import org.hl7.fhir.r4.model.Enumerations;
 import org.hl7.fhir.r4.model.Identifier;
 import org.hl7.fhir.r4.model.Medication;
 import org.hl7.fhir.r4.model.Medication.MedicationStatus;
@@ -72,7 +71,7 @@ public class WirkstoffMedicationMapper {
 
     for (var wirkstoffDosis : zipped) {
       var medication = new Medication();
-      medication.getMeta().addProfile(fhirProps.getProfiles().miiMedication());
+      medication.getMeta().addProfile(Medikation.Profiles.miiPrMedikationMedication());
 
       var identifier =
           new Identifier()
@@ -104,22 +103,9 @@ public class WirkstoffMedicationMapper {
                   .setCode(mapped.snomedCode())
                   .setDisplay(mapped.snomedDisplay());
           medication.addIngredient().setItem(new CodeableConcept().addCoding(ingredient));
-        } else {
-          // MII Medications require ingredient to be set, including at least one coding
-          medication
-              .addIngredient()
-              .setItem(
-                  DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.NOTAPPLICABLE));
         }
-
       } else {
         LOG.warn("Couldn't map wirkstoff {}", wirkstoffDosis.wirkstoff());
-        // MII Medications require ingredient to be set, including at least one coding
-        medication
-            .addIngredient()
-            .setItem(
-                DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.UNKNOWN)
-                    .setText(wirkstoffDosis.wirkstoff()));
       }
 
       medication.setCode(medicationCode);

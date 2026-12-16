@@ -4,6 +4,7 @@ import ca.uhn.fhir.context.FhirContext;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import io.github.bzkf.zenzytofhir.FhirScrubbers;
 import io.github.bzkf.zenzytofhir.ProfileTestConfig;
 import io.github.bzkf.zenzytofhir.mappings.config.ZenzyToFhirConfig;
 import io.github.bzkf.zenzytofhir.models.ZenzyTherapie;
@@ -65,7 +66,8 @@ class ZenzyTherapieToFhirBundleMapperWithProvenanceEnabledTest {
         fhirJson,
         Approvals.NAMES
             .withParameters(sourceFile)
-            .withScrubber(FHIR_DATE_TIME_SCRUBBER)
+            .withScrubber(
+                Scrubbers.scrubAll(FHIR_DATE_TIME_SCRUBBER, FhirScrubbers.PROFILE_VERSION))
             .forFile()
             .withExtension(".fhir.json"));
   }

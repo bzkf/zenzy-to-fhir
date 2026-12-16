@@ -3,6 +3,7 @@ package io.github.bzkf.zenzytofhir.xlsx;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import ca.uhn.fhir.context.FhirContext;
+import io.github.bzkf.zenzytofhir.FhirScrubbers;
 import io.github.bzkf.zenzytofhir.ProfileTestConfig;
 import io.github.bzkf.zenzytofhir.mappings.FhirProperties;
 import io.github.bzkf.zenzytofhir.mappings.ZenzyTherapieToFhirBundleMapper;
@@ -64,7 +65,11 @@ class ZenzyXlsxToFhirBundleMapperTest {
         fhirContext.newJsonParser().setPrettyPrint(true).encodeResourceToString(mapped.get());
     Approvals.verify(
         fhirJson,
-        Approvals.NAMES.withParameters("row-" + rowNumber).forFile().withExtension(".fhir.json"));
+        Approvals.NAMES
+            .withParameters("row-" + rowNumber)
+            .withScrubber(FhirScrubbers.PROFILE_VERSION)
+            .forFile()
+            .withExtension(".fhir.json"));
   }
 
   @Test
