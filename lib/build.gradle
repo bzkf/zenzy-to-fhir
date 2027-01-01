@@ -49,7 +49,7 @@ dependencies {
     implementation 'io.github.diz-uker:to-fhir-starter:0.3.0-alpha.8'
     implementation 'org.dhatim:fastexcel-reader:0.20.3'
 
-    api 'ca.uhn.hapi.fhir:hapi-fhir-structures-r4:8.12.1'
+    api 'ca.uhn.hapi.fhir:hapi-fhir-structures-r4:9.0.1'
 
     testImplementation platform('org.junit:junit-bom:6.0.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
